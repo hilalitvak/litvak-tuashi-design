@@ -74,7 +74,17 @@ export function ButtonLink({
   );
 }
 
-export function ProjectCard({ project }: { project: PortfolioProject }) {
+export function ProjectCard({
+  project,
+  excerpt,
+  badge,
+}: {
+  project: PortfolioProject;
+  /** טקסט קצר מתחת לתמונה. בלי — הכרטיס הוא תמונה בלבד, כמו בעמוד הבית. */
+  excerpt?: string | null;
+  /** תווית בפינת התמונה, למשל "הדמיה". */
+  badge?: string;
+}) {
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -91,19 +101,30 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-80" />
+        {badge && (
+          <span className="absolute top-4 start-4 rounded-sm bg-canvas/90 px-3 py-1 text-xs tracking-wide text-ink">
+            {badge}
+          </span>
+        )}
+
+        <div className="absolute inset-x-0 bottom-0 p-6">
+          <h3 className="font-display text-xl font-light text-canvas">
+            {project.title}
+          </h3>
+          {project.location && (
+            <p className="mt-1 text-sm text-canvas/75">{project.location}</p>
+          )}
+          <span className="mt-3 inline-block text-xs tracking-widest text-canvas opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            {badge ? "לצפייה ←" : "צפה בפרויקט ←"}
+          </span>
+        </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 p-6">
-        <h3 className="font-display text-xl font-light text-canvas">
-          {project.title}
-        </h3>
-        {project.location && (
-          <p className="mt-1 text-sm text-canvas/75">{project.location}</p>
-        )}
-        <span className="mt-3 inline-block text-xs tracking-widest text-canvas opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          צפה בפרויקט ←
-        </span>
-      </div>
+      {excerpt && (
+        <p className="line-clamp-3 p-6 text-sm leading-relaxed text-ink-soft">
+          {excerpt}
+        </p>
+      )}
     </Link>
   );
 }

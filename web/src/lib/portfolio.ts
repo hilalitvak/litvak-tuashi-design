@@ -20,6 +20,20 @@ export type PortfolioProject = {
   status: string;
 };
 
+/**
+ * ערך ה-category של הדמיות ממוחשבות (קונספטים, לא פרויקטים שבוצעו).
+ * הן מוצגות בחלק נפרד בעמוד הפרויקטים, עם כיתוב שמבהיר שאלה הדמיות,
+ * ולא מופיעות בעמוד הבית.
+ */
+export const RENDER_CATEGORY = "Render";
+
+export const isRender = (p: Pick<PortfolioProject, "category">) =>
+  p.category === RENDER_CATEGORY;
+
+/** התיאור עד השורה הריקה הראשונה, לתצוגה מקוצרת בכרטיס. */
+export const firstParagraph = (text: string | null) =>
+  text?.split(/\n\s*\n/)[0]?.trim() || null;
+
 const COLUMNS =
   "id, slug, title, location, category, description, banner_image, gallery, is_featured, sort_order, status";
 
