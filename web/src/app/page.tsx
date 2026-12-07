@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
 import { ScrollToHash } from "@/components/scroll-to-hash";
 import { ButtonLink, ProjectCard, SectionHeading } from "@/components/ui";
-import { getPortfolioProjects } from "@/lib/portfolio";
+import { getPortfolioProjects, isRender } from "@/lib/portfolio";
 import { TAGLINE, banners, founders } from "@/lib/site";
 
 // הפרויקטים נערכים ב-Supabase Dashboard, בלי פעולה באתר שתרענן את העמוד.
@@ -14,7 +14,10 @@ export const revalidate = 3600;
 const HOME_PROJECT_COUNT = 4;
 
 export default async function HomePage() {
-  const projects = (await getPortfolioProjects()).slice(0, HOME_PROJECT_COUNT);
+  // הדמיות לא מוצגות בעמוד הבית — רק פרויקטים שבוצעו.
+  const projects = (await getPortfolioProjects())
+    .filter((p) => !isRender(p))
+    .slice(0, HOME_PROJECT_COUNT);
 
   return (
     <>

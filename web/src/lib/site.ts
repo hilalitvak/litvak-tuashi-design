@@ -24,6 +24,7 @@ export const site = {
 export const categoryLabels: Record<string, string> = {
   Residential: "מגורים",
   Commercial: "מסחרי",
+  Render: "הדמיה",
 };
 
 export const nav = [
@@ -126,13 +127,13 @@ export const processSteps = [
   },
 ];
 
-/** באנרים לראשי העמודים. שמות קבצים באחסון (ראו IMAGE_BASE ב-portfolio.ts). */
+/** באנרים לראשי העמודים: שם קובץ באחסון (ראו IMAGE_BASE), או נתיב מקומי ב-public שמתחיל ב-/. */
 export const banners = {
   home: "/hero-living.jpg",
-  projects: "929da58d4_projects_banner.jpg",
+  projects: "/banners/projects.jpg",
   about: "becd911ef_about_banner.jpg",
-  process: "b4a5c3a77_our_process_banner.jpg",
-  contact: "de4ab9aac_3-.jpg",
+  process: "/banners/process.jpg",
+  contact: "/banners/contact.jpg",
 };
 
 /** הלוגו של הסטודיו. קובץ מקומי ב-public — הרקע הלבן הוסר

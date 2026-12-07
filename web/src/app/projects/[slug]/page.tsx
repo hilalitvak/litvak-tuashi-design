@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui";
-import { getPortfolioProjects, getProject } from "@/lib/portfolio";
+import { getPortfolioProjects, getProject, isRender } from "@/lib/portfolio";
 import { img } from "@/lib/images";
 import { categoryLabels } from "@/lib/site";
 
@@ -39,6 +39,7 @@ export default async function ProjectPage({ params }: Params) {
 
   // הבאנר מופיע בראש; אין טעם להציג אותו שוב בתוך הגלריה.
   const gallery = project.gallery.filter((name) => name !== project.banner_image);
+  const render = isRender(project);
 
   return (
     <>
@@ -54,10 +55,10 @@ export default async function ProjectPage({ params }: Params) {
         <div className="banner-veil absolute inset-0" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8">
           <Link
-            href="/projects"
+            href={render ? "/projects#renders" : "/projects"}
             className="text-sm text-canvas/75 transition-colors hover:text-canvas"
           >
-            ← חזרה לכל הפרויקטים
+            {render ? "← חזרה להדמיות" : "← חזרה לכל הפרויקטים"}
           </Link>
           <h1 className="mt-5 font-display text-4xl font-light text-canvas sm:text-5xl">
             {project.title}
@@ -78,6 +79,15 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </section>
 
+      {render && (
+        <div className="mx-auto max-w-3xl px-5 pt-16 sm:px-8">
+          <p className="border-s-2 border-brass bg-panel px-5 py-4 text-base leading-relaxed text-ink">
+            התמונות בעמוד זה הן הדמיות ממוחשבות של קונספט עיצובי, ואינן צילומים
+            של פרויקט שבוצע.
+          </p>
+        </div>
+      )}
+
       {project.description && (
         <section className="mx-auto max-w-3xl space-y-5 px-5 py-16 sm:px-8">
           {/* שורה ריקה בתיאור (ב-Supabase) מפרידה בין פסקאות. */}
@@ -94,20 +104,31 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       <section className="mx-auto max-w-7xl px-5 pb-24 pt-8 sm:px-8">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div
+          className={`grid gap-4 sm:grid-cols-2 ${render ? "lg:grid-cols-3" : ""}`}
+        >
           {gallery.map((name, i) => (
             <div
               key={name}
-              // כל תמונה שלישית נפרשת לרוחב מלא, כדי לשבור את המונוטוניות של רשת אחידה.
+              // צילומים: כל תמונה שלישית נפרשת לרוחב מלא, כדי לשבור את המונוטוניות.
+              // הדמיות הן ריבועיות או לאורך, וחיתוך ל-16:9 היה מוחק חצי מהן.
               className={`relative overflow-hidden rounded-sm ${
-                i % 3 === 0 ? "sm:col-span-2 aspect-16/9" : "aspect-4/3"
+                render
+                  ? "aspect-square"
+                  : i % 3 === 0
+                    ? "sm:col-span-2 aspect-16/9"
+                    : "aspect-4/3"
               }`}
             >
               <Image
                 src={img(name)}
-                alt={`${project.title} — תמונה ${i + 1}`}
+                alt={`${project.title} — ${render ? "הדמיה" : "תמונה"} ${i + 1}`}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 640px"
+                sizes={
+                  render
+                    ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+                    : "(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 640px"
+                }
                 className="object-cover"
               />
             </div>
@@ -126,7 +147,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <ButtonLink href="/contact">צרו קשר</ButtonLink>
             <ButtonLink href="/projects" variant="outline">
-              עוד פרויקטים
+              {render ? "לכל הפרויקטים וההדמיות" : "עוד פרויקטים"}
             </ButtonLink>
           </div>
         </div>
