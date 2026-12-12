@@ -25,6 +25,19 @@
   --font-display: var(--font-montserrat), var(--font-assistant), sans-serif;
 
   --radius: 0.5rem;
+
+  /*
+    כל הכתב קטן קצת (בערך 6%) לבקשת סיגל. text-xs ו-text-sm לא שונו:
+    מתחת ל-12 ו-14 פיקסלים עברית נהיית קשה לקריאה, בעיקר בטלפון.
+  */
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2.125rem;
+  --text-5xl: 2.75rem;
+  --text-6xl: 3.375rem;
 }
 
 html {
@@ -32,6 +45,8 @@ html {
 }
 
 body {
+  /* טקסט בלי מחלקת גודל יורש מכאן, כדי שגם הוא יקטן יחד עם השאר. */
+  font-size: var(--text-base);
   background-color: var(--color-canvas);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
