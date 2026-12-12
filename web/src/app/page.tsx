@@ -49,7 +49,7 @@ export default async function HomePage() {
         <p className="text-xs tracking-[0.3em] text-brass">{TAGLINE}</p>
         <h2 className="mt-5 font-display text-2xl font-light leading-relaxed text-ink sm:text-3xl">
           ליטבק - טואשי סטודיו לעיצוב פנים שמשלב תכנון הנדסי מוקפד עם חשיבה
-          יצירתית והתאמת פתרונות לכם
+          יצירתית והתאמה אישית
         </h2>
       </section>
 
