@@ -26,6 +26,8 @@ export default async function HomePage() {
         image={banners.home}
         alt="בית מודרני בגוון אבן בהירה עם חזית זכוכית ווילונות שקופים, ושביל אבן בין צמחייה אל הכניסה"
         title="הופכים חללים לחוויות יוצאות דופן"
+        subtitle="Transforming spaces into extraordinary experiences"
+        subtitleLang="en"
         full
         priority
       >
