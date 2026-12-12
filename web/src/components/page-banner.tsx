@@ -7,6 +7,8 @@ type Props = {
   alt?: string;
   title: string;
   subtitle?: string;
+  /** שפת שורת המשנה, כשהיא לא בעברית (למשל "en"), להגייה נכונה בקורא מסך. */
+  subtitleLang?: string;
   /** גובה מלא לעמוד הבית, נמוך יותר לעמודים פנימיים. */
   full?: boolean;
   children?: React.ReactNode;
@@ -18,6 +20,7 @@ export function PageBanner({
   alt = "",
   title,
   subtitle,
+  subtitleLang,
   full = false,
   children,
   priority = false,
@@ -41,13 +44,17 @@ export function PageBanner({
       <div className="relative mx-auto max-w-4xl px-5 py-16 text-center sm:px-8">
         <h1
           className={`font-display font-light leading-tight text-canvas ${
-            full ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl"
+            full ? "text-3xl sm:text-4xl lg:text-5xl" : "text-3xl sm:text-4xl"
           }`}
         >
           {title}
         </h1>
         {subtitle && (
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-canvas/85 sm:text-lg">
+          <p
+            lang={subtitleLang}
+            dir={subtitleLang ? "auto" : undefined}
+            className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-canvas/85 sm:text-lg"
+          >
             {subtitle}
           </p>
         )}

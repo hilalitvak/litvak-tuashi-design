@@ -2,20 +2,20 @@
 
 /*
   ערכת גריז' חמה. הכהה המקורי (#141414) יצר "חורים" בעמוד סביב הצילומים,
-  והבהיר שבא אחריו (#F6F4F1) היה לבן וחשוף מדי. הגוונים כאן יושבים
-  באמצע: אפור־חול שמחזיק את הצילומים בלי להתחרות בהם.
+  והבהיר שבא אחריו (#F6F4F1) היה לבן וחשוף מדי. הגריז' שבא אחריו
+  (#E8E4DD) נראה לסיגל כהה מדי, ולכן הוא הובהר שוב — עדיין חם ולא לבן.
 
   שמות הטוקנים סמנטיים: canvas = רקע העמוד, panel = משטח מוגבה,
   rule = קווים, ink = טקסט, brass = מבטא.
   canvas-soft ו-sand נועדו לטקסט שיושב על צילום כהה.
 */
 @theme {
-  --color-canvas: #e8e4dd; /* גריז' חול */
-  --color-panel: #ddd8cf; /* כרטיסים וסקשנים מוגבהים */
-  --color-rule: #cac4b8; /* גבולות */
+  --color-canvas: #f1eee9; /* שמנת־חול בהירה */
+  --color-panel: #e7e2da; /* כרטיסים וסקשנים מוגבהים */
+  --color-rule: #d6d0c5; /* גבולות */
   --color-ink: #1c1b19; /* טקסט ראשי */
-  --color-ink-soft: #605b54; /* טקסט משני — 5.3:1 מול canvas */
-  --color-brass: #745e44; /* מבטא — 4.8:1 מול canvas */
+  --color-ink-soft: #605b54; /* טקסט משני — 5.8:1 מול canvas, 5.2:1 מול panel */
+  --color-brass: #745e44; /* מבטא — 5.3:1 מול canvas, 4.75:1 מול panel */
 
   /* לטקסט על צילום כהה בלבד. */
   --color-canvas-soft: #f2efe9;
@@ -25,6 +25,19 @@
   --font-display: var(--font-montserrat), var(--font-assistant), sans-serif;
 
   --radius: 0.5rem;
+
+  /*
+    כל הכתב קטן קצת (בערך 6%) לבקשת סיגל. text-xs ו-text-sm לא שונו:
+    מתחת ל-12 ו-14 פיקסלים עברית נהיית קשה לקריאה, בעיקר בטלפון.
+  */
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.75rem;
+  --text-4xl: 2.125rem;
+  --text-5xl: 2.75rem;
+  --text-6xl: 3.375rem;
 }
 
 html {
@@ -32,6 +45,8 @@ html {
 }
 
 body {
+  /* טקסט בלי מחלקת גודל יורש מכאן, כדי שגם הוא יקטן יחד עם השאר. */
+  font-size: var(--text-base);
   background-color: var(--color-canvas);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;

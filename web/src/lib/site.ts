@@ -74,7 +74,7 @@ export const founders = [
   },
   {
     name: "בן טואשי",
-    role: "שותף ומנהל קריאטיבי",
+    role: "שותף ומוביל חדשנות עיצובית",
     photo: "/ben-sq.jpg",
     bio: "מעצב ואמן אוטודידקט, עם תשוקה לאסתטיקה, צבע וחומר. מביא לעבודה גישה חמה ולא פורמלית, ורקע בינלאומי שמניע את הכיוון היצירתי של הסטודיו.",
   },
@@ -129,7 +129,7 @@ export const processSteps = [
 
 /** באנרים לראשי העמודים: שם קובץ באחסון (ראו IMAGE_BASE), או נתיב מקומי ב-public שמתחיל ב-/. */
 export const banners = {
-  home: "/hero-living.jpg",
+  home: "/hero-house.jpg",
   projects: "/banners/projects.jpg",
   about: "becd911ef_about_banner.jpg",
   process: "/banners/process.jpg",

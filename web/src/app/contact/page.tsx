@@ -30,7 +30,7 @@ export default function ContactPage() {
       <div className="absolute inset-0 bg-[#141210]/80" />
 
       <div className="relative mx-auto w-full max-w-xl px-5 py-20 text-center sm:px-8">
-        <h1 className="font-display text-4xl font-light text-white sm:text-5xl">
+        <h1 className="font-display text-3xl font-light text-white sm:text-4xl">
           דברו איתנו
         </h1>
         <p className="mx-auto mt-4 max-w-md leading-relaxed text-white/85">
