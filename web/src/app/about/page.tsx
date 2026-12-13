@@ -19,7 +19,7 @@ export default function AboutPage() {
   return (
     // בלי באנר תמונה בראש: הוא דחף את התוכן מתחת לקיפול והכריח גלילה
     // כדי להגיע למה שהעמוד באמת עליו — המעצבים.
-    <div className="mx-auto max-w-5xl px-5 pb-16 pt-32 sm:px-8">
+    <div className="mx-auto max-w-5xl px-5 pb-16 pt-24 sm:px-8">
       <header className="text-center">
         <p className="text-xs tracking-[0.3em] text-brass">{TAGLINE}</p>
         <h1 className="mt-4 font-display text-3xl font-light text-ink sm:text-4xl">

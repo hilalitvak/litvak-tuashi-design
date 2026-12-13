@@ -21,9 +21,9 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // רק חלק מהעמודים נפתחים בצילום מלא־רוחב. שם הכותרת שקופה ובהירה;
-  // בשאר (אודות, כניסה, משפטיים) היא יושבת ישר על רקע בהיר, ואם לא
-  // נבדיל — הלוגו הלבן והניווט הלבן פשוט נעלמים.
+  // רק חלק מהעמודים נפתחים בצילום מלא־רוחב. שם הכותרת שקופה מעל הצילום;
+  // בשאר, ואחרי גלילה, היא פס כהה — הפס הבהיר נבלע ברקע ונראה כבד מדי.
+  // בשני המצבים הלוגו והניווט בהירים.
   const heroPages = ["/", "/projects", "/process", "/contact"];
   const hasHero =
     heroPages.includes(pathname) || pathname.startsWith("/projects/");
@@ -34,22 +34,22 @@ export function SiteHeader() {
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         onImage
           ? "bg-gradient-to-b from-black/45 to-transparent"
-          : "border-b border-rule bg-canvas/95 backdrop-blur"
+          : "bg-ink/95 shadow-sm backdrop-blur"
       }`}
     >
-      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
           className="shrink-0"
           aria-label={`${STUDIO_NAME_EN} — לעמוד הבית`}
         >
           <Image
-            src={onImage ? "/logo-white.png" : "/logo-black.png"}
+            src="/logo-white.png"
             alt={STUDIO_NAME_EN}
             width={470}
             height={170}
             priority
-            className="h-16 w-auto sm:h-20"
+            className="h-11 w-auto sm:h-14"
           />
         </Link>
 
@@ -68,13 +68,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`text-[15px] tracking-wide transition-colors ${
-                  onImage
-                    ? active
-                      ? "text-white"
-                      : "text-white/80 hover:text-white"
-                    : active
-                      ? "text-brass"
-                      : "text-ink-soft hover:text-ink"
+                  active ? "text-sand" : "text-white/80 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -90,9 +84,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "סגירת התפריט" : "פתיחת התפריט"}
-            className={`grid h-10 w-10 place-items-center md:hidden ${
-              onImage ? "text-white" : "text-ink"
-            }`}
+            className="grid h-10 w-10 place-items-center text-white md:hidden"
           >
             <span className="relative block h-4 w-6">
               <span
@@ -118,13 +110,13 @@ export function SiteHeader() {
       {open && (
         <nav
           id="mobile-nav"
-          className="border-t border-rule bg-canvas px-5 pb-6 pt-2 md:hidden"
+          className="border-t border-white/10 bg-ink px-5 pb-6 pt-2 md:hidden"
         >
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="block border-b border-rule/60 py-4 text-base text-ink"
+              className="block border-b border-white/10 py-4 text-base text-white/90"
             >
               {item.label}
             </Link>

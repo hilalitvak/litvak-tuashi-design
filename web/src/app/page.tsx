@@ -56,7 +56,7 @@ export default async function HomePage() {
       {/* טעימה מתיק העבודות — הפרויקטים הראשונים לפי הסדר; השאר בעמוד /projects. */}
       <section
         id="projects"
-        className="scroll-mt-24 border-y border-rule bg-panel"
+        className="scroll-mt-16 border-y border-rule bg-panel"
       >
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading
@@ -78,7 +78,7 @@ export default async function HomePage() {
       </section>
 
       {/* המעצבים — טיזר בלבד; הביוגרפיות המלאות בעמוד אודות. */}
-      <section id="designers" className="scroll-mt-24">
+      <section id="designers" className="scroll-mt-16">
         <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading eyebrow="מי אנחנו" title="הכירו את המעצבים" />
 
