@@ -49,7 +49,7 @@ export function SiteHeader() {
             width={470}
             height={170}
             priority
-            className="h-11 w-auto sm:h-14"
+            className="h-12 w-auto sm:h-[62px]"
           />
         </Link>
 
