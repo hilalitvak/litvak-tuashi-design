@@ -6,8 +6,6 @@ type Props = {
   /** ריק כברירת מחדל: ברוב העמודים הצילום הוא רקע דקורטיבי לכותרת. */
   alt?: string;
   title: string;
-  /** שורה קטנה מתחת לכותרת, למשל שם הסטודיו בעמוד הבית. */
-  caption?: string;
   subtitle?: string;
   /** גובה מלא לעמוד הבית, נמוך יותר לעמודים פנימיים. */
   full?: boolean;
@@ -19,7 +17,6 @@ export function PageBanner({
   image,
   alt = "",
   title,
-  caption,
   subtitle,
   full = false,
   children,
@@ -42,18 +39,9 @@ export function PageBanner({
       <div className="banner-veil absolute inset-0" />
 
       <div className="relative mx-auto max-w-4xl px-5 py-8 text-center sm:px-8">
-        <h1
-          className={`font-display font-light leading-tight text-canvas ${
-            full ? "text-3xl sm:text-4xl lg:text-5xl" : "text-3xl sm:text-4xl"
-          }`}
-        >
+        <h1 className="font-display text-3xl font-light leading-tight text-canvas sm:text-4xl">
           {title}
         </h1>
-        {caption && (
-          <p className="mt-3 text-sm font-medium text-sand drop-shadow sm:text-base">
-            {caption}
-          </p>
-        )}
         {subtitle && (
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-canvas/85 sm:text-lg">
             {subtitle}
