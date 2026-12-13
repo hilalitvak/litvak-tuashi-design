@@ -29,7 +29,7 @@ export default function ContactPage() {
       {/* שכבה כהה וכבדה — הרקע הוא אווירה, לא נושא. */}
       <div className="absolute inset-0 bg-[#141210]/80" />
 
-      <div className="relative mx-auto w-full max-w-xl px-5 py-20 text-center sm:px-8">
+      <div className="relative mx-auto w-full max-w-xl px-5 py-14 text-center sm:px-8">
         <h1 className="font-display text-3xl font-light text-white sm:text-4xl">
           דברו איתנו
         </h1>

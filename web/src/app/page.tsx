@@ -4,7 +4,7 @@ import { PageBanner } from "@/components/page-banner";
 import { ScrollToHash } from "@/components/scroll-to-hash";
 import { ButtonLink, ProjectCard, SectionHeading } from "@/components/ui";
 import { getPortfolioProjects, isRender } from "@/lib/portfolio";
-import { TAGLINE, banners, founders } from "@/lib/site";
+import { banners, founders } from "@/lib/site";
 
 // הפרויקטים נערכים ב-Supabase Dashboard, בלי פעולה באתר שתרענן את העמוד.
 // לכן העמוד נבנה מחדש לכל היותר פעם בשעה, בבקשה הראשונה אחרי שהשעה עברה.
@@ -25,6 +25,7 @@ export default async function HomePage() {
       <PageBanner
         image={banners.home}
         alt="בית מודרני בגוון אבן בהירה עם חזית זכוכית ווילונות שקופים, ושביל אבן בין צמחייה אל הכניסה"
+        subtitle="ליטבק-טואשי | עיצוב פנים"
         title="הופכים חללים לחוויות יוצאות דופן"
         full
         priority
@@ -33,7 +34,7 @@ export default async function HomePage() {
           <ButtonLink href="/projects" onDark>
             צפו בפרויקטים שלנו
           </ButtonLink>
-          <ButtonLink href="#designers" variant="outline" onDark>
+          <ButtonLink href="/about" variant="outline" onDark>
             הכירו את המעצבים
           </ButtonLink>
           <ButtonLink href="/contact" variant="outline" onDark>
@@ -42,32 +43,23 @@ export default async function HomePage() {
         </div>
       </PageBanner>
 
-      {/* פתיח קצר — נותן לעין רגע לנחות אחרי הצילום המלא. */}
-      <section className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-24">
-        <p className="text-xs tracking-[0.3em] text-brass">{TAGLINE}</p>
-        <h2 className="mt-5 font-display text-2xl font-light leading-relaxed text-ink sm:text-3xl">
-          ליטבק - טואשי סטודיו לעיצוב פנים שמשלב תכנון הנדסי מוקפד עם חשיבה
-          יצירתית והתאמה אישית
-        </h2>
-      </section>
-
       {/* טעימה מתיק העבודות — הפרויקטים הראשונים לפי הסדר; השאר בעמוד /projects. */}
       <section
         id="projects"
         className="scroll-mt-16 border-y border-rule bg-panel"
       >
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
           <SectionHeading
-            eyebrow="תיק העבודות"
+            small
             title="הפרויקטים שלנו"
             body="חללים מעוצבים בקפידה ברחבי הארץ. לחצו על פרויקט לצפייה בגלריה המלאה."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {projects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
-          <div className="mt-14 text-center">
+          <div className="mt-8 text-center">
             <ButtonLink href="/projects" variant="outline">
               לכל הפרויקטים
             </ButtonLink>
@@ -77,10 +69,10 @@ export default async function HomePage() {
 
       {/* המעצבים — טיזר בלבד; הביוגרפיות המלאות בעמוד אודות. */}
       <section id="designers" className="scroll-mt-16">
-        <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
-          <SectionHeading eyebrow="מי אנחנו" title="הכירו את המעצבים" />
+        <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-12">
+          <SectionHeading small title="הכירו את המעצבים" />
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-2">
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {founders.map((person) => (
               <article key={person.name} className="flex items-center gap-5">
                 <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-sm border border-rule bg-panel">
@@ -102,7 +94,7 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div className="mt-14 text-center">
+          <div className="mt-8 text-center">
             <ButtonLink href="/about" variant="outline">
               קראו עלינו עוד
             </ButtonLink>
@@ -111,14 +103,14 @@ export default async function HomePage() {
       </section>
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             מוכנים ליצור את הסיפור שלכם?
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
             בואו נעבוד יחד כדי להפוך את החלל שלכם למשהו יוצא דופן.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
             <ButtonLink href="/contact">דברו איתנו</ButtonLink>
             <Link
               href="/process"

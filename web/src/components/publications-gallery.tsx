@@ -37,9 +37,9 @@ export function PublicationsGallery({ items }: { items: Publication[] }) {
 
   return (
     <>
-      <ul className="mt-12 gap-x-12 sm:columns-2">
+      <ul className="mt-8 gap-x-12 sm:columns-2">
         {items.map((item) => (
-          <li key={item.image} className="mb-14 break-inside-avoid">
+          <li key={item.image} className="mb-10 break-inside-avoid">
             <a
               href={item.image}
               onClick={(e) => {

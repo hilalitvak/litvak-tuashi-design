@@ -37,11 +37,11 @@ export default async function ProjectsPage() {
             פרויקטים
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-            פרויקטים שתכננו וביצענו עבור לקוחותינו. התמונות הן צילומים של
-            החללים כפי שנבנו.
+            פרויקטים שתכננו וביצענו עבור לקוחותינו. התמונות הן צילומים של החללים
+            כפי שנבנו.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectCard
               key={project.slug}
@@ -60,7 +60,7 @@ export default async function ProjectsPage() {
           aria-labelledby="in-progress-title"
           className="border-t border-rule bg-panel"
         >
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
             <div className="max-w-3xl">
               <h2
                 id="in-progress-title"
@@ -73,7 +73,7 @@ export default async function ProjectsPage() {
                 את התכנון, לפני הביצוע.
               </p>
             </div>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {renders.map((project) => (
                 <ProjectCard
                   key={project.slug}
@@ -88,14 +88,14 @@ export default async function ProjectsPage() {
       )}
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             מוכנים ליצור את הסיפור שלכם?
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
             בואו נעבוד יחד כדי להפוך את החלל שלכם למשהו יוצא דופן
           </p>
-          <div className="mt-10">
+          <div className="mt-6">
             <ButtonLink href="/contact">התחילו את הפרויקט שלכם</ButtonLink>
           </div>
         </div>
