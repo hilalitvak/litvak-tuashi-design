@@ -33,7 +33,7 @@ export default async function HomePage() {
           <ButtonLink href="/projects" onDark>
             צפו בפרויקטים שלנו
           </ButtonLink>
-          <ButtonLink href="#designers" variant="outline" onDark>
+          <ButtonLink href="/about" variant="outline" onDark>
             הכירו את המעצבים
           </ButtonLink>
           <ButtonLink href="/contact" variant="outline" onDark>
