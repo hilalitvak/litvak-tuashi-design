@@ -24,7 +24,7 @@ export const site = {
 export const categoryLabels: Record<string, string> = {
   Residential: "מגורים",
   Commercial: "מסחרי",
-  Render: "הדמיה",
+  Render: "בתהליך",
 };
 
 export const nav = [

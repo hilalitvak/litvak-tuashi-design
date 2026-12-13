@@ -55,10 +55,10 @@ export default async function ProjectPage({ params }: Params) {
         <div className="banner-veil absolute inset-0" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8">
           <Link
-            href={render ? "/projects#renders" : "/projects"}
+            href={render ? "/projects#in-progress" : "/projects"}
             className="text-sm text-canvas/75 transition-colors hover:text-canvas"
           >
-            {render ? "← חזרה להדמיות" : "← חזרה לכל הפרויקטים"}
+            {render ? "← חזרה לפרויקטים בתהליך" : "← חזרה לכל הפרויקטים"}
           </Link>
           <h1 className="mt-5 font-display text-4xl font-light text-canvas sm:text-5xl">
             {project.title}
@@ -82,8 +82,8 @@ export default async function ProjectPage({ params }: Params) {
       {render && (
         <div className="mx-auto max-w-3xl px-5 pt-16 sm:px-8">
           <p className="border-s-2 border-brass bg-panel px-5 py-4 text-base leading-relaxed text-ink">
-            התמונות בעמוד זה הן הדמיות ממוחשבות של קונספט עיצובי, ואינן צילומים
-            של פרויקט שבוצע.
+            הפרויקט נמצא בשלבי תכנון ועיצוב. התמונות מציגות את התכנון, לפני
+            הביצוע.
           </p>
         </div>
       )}
@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: Params) {
             <div
               key={name}
               // צילומים: כל תמונה שלישית נפרשת לרוחב מלא, כדי לשבור את המונוטוניות.
-              // הדמיות הן ריבועיות או לאורך, וחיתוך ל-16:9 היה מוחק חצי מהן.
+              // תמונות התכנון ריבועיות או לאורך, וחיתוך ל-16:9 היה מוחק חצי מהן.
               className={`relative overflow-hidden rounded-sm ${
                 render
                   ? "aspect-square"
@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: Params) {
             >
               <Image
                 src={img(name)}
-                alt={`${project.title} — ${render ? "הדמיה" : "תמונה"} ${i + 1}`}
+                alt={`${project.title} — תמונה ${i + 1}`}
                 fill
                 sizes={
                   render
@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <ButtonLink href="/contact">צרו קשר</ButtonLink>
             <ButtonLink href="/projects" variant="outline">
-              {render ? "לכל הפרויקטים וההדמיות" : "עוד פרויקטים"}
+              {render ? "לכל הפרויקטים" : "עוד פרויקטים"}
             </ButtonLink>
           </div>
         </div>

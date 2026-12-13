@@ -82,7 +82,7 @@ export function ProjectCard({
   project: PortfolioProject;
   /** טקסט קצר מתחת לתמונה. בלי — הכרטיס הוא תמונה בלבד, כמו בעמוד הבית. */
   excerpt?: string | null;
-  /** תווית בפינת התמונה, למשל "הדמיה". */
+  /** תווית בפינת התמונה, למשל "בתהליך". */
   badge?: string;
 }) {
   return (
