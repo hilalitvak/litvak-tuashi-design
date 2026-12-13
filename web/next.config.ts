@@ -5,7 +5,34 @@ import { IMAGE_BASE } from "./src/lib/images";
 // שההרשאה כאן לא תלויה במשתנה סביבה ולא תוכל לסטות מהכתובת בקוד.
 const imageBase = new URL(IMAGE_BASE);
 
+// כותרות אבטחה לכל תגובה. אין כאן CSP מלא: Next מזריק סקריפטים מוטבעים,
+// ו-CSP בלי nonce היה שובר אותם. frame-ancestors לבדו בטוח ומונע הטמעת
+// האתר במסגרת באתר זר (clickjacking).
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains",
+  },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  // לאתר שני layout שורש (עברית ואנגלית). בלי זה אין עמוד 404 לכתובת שלא
+  // שייכת לאף אחד מהם. ראו app/global-not-found.tsx.
+  experimental: {
+    globalNotFound: true,
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   images: {
     remotePatterns: [
       {

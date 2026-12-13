@@ -2,6 +2,7 @@
 // סיגל ובן מנהלים אותו ב-Supabase Dashboard (Table Editor ו-Storage) —
 // בלי שאף אחד יצטרך לגעת בקוד.
 
+import type { Locale } from "@/lib/i18n";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export { IMAGE_BASE, img } from "@/lib/images";
@@ -34,10 +35,35 @@ export const isRender = (p: Pick<PortfolioProject, "category">) =>
 export const firstParagraph = (text: string | null) =>
   text?.split(/\n\s*\n/)[0]?.trim() || null;
 
-const COLUMNS =
-  "id, slug, title, location, category, description, banner_image, gallery, is_featured, sort_order, status";
+/** השורה כפי שהיא ב-Supabase, עם העמודות של האתר האנגלי. */
+type ProjectRow = PortfolioProject & {
+  title_en: string | null;
+  location_en: string | null;
+  description_en: string | null;
+};
 
-export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
+const COLUMNS =
+  "id, slug, title, location, category, description, title_en, location_en, description_en, banner_image, gallery, is_featured, sort_order, status";
+
+/**
+ * הפרויקט בשפה הנתונה. באנגלית, כותרת ומיקום חסרים נופלים לעברית (עדיף
+ * שם בעברית מכרטיס בלי שם), אבל תיאור חסר נשאר ריק: פסקה שלמה בעברית
+ * בעמוד אנגלי נראית כמו תקלה.
+ */
+function localize(row: ProjectRow, locale: Locale): PortfolioProject {
+  const { title_en, location_en, description_en, ...base } = row;
+  if (locale === "he") return base;
+  return {
+    ...base,
+    title: title_en?.trim() || base.title,
+    location: location_en?.trim() || base.location,
+    description: description_en?.trim() || null,
+  };
+}
+
+export async function getPortfolioProjects(
+  locale: Locale = "he",
+): Promise<PortfolioProject[]> {
   const supabase = createPublicClient();
   if (!supabase) return [];
   const { data, error } = await supabase
@@ -52,11 +78,12 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
     console.error("getPortfolioProjects", error);
     return [];
   }
-  return (data as PortfolioProject[]) ?? [];
+  return ((data as ProjectRow[]) ?? []).map((row) => localize(row, locale));
 }
 
 export async function getProject(
-  slug: string
+  slug: string,
+  locale: Locale = "he",
 ): Promise<PortfolioProject | null> {
   const supabase = createPublicClient();
   if (!supabase) return null;
@@ -67,5 +94,5 @@ export async function getProject(
     .eq("status", "active")
     .maybeSingle();
 
-  return (data as PortfolioProject) ?? null;
+  return data ? localize(data as ProjectRow, locale) : null;
 }

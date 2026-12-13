@@ -3,39 +3,42 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui";
-import { getPortfolioProjects, getProject, isRender } from "@/lib/portfolio";
+import { getDictionary } from "@/lib/dictionaries";
+import { alternates, localePath, type Locale } from "@/lib/i18n";
 import { img } from "@/lib/images";
-import { categoryLabels } from "@/lib/site";
+import { getPortfolioProjects, getProject, isRender } from "@/lib/portfolio";
 
-type Params = { params: Promise<{ slug: string }> };
-
-// slug חדש שסיגל תוסיף ייווצר בבקשה הראשונה במקום להחזיר 404 עד הבנייה הבאה.
-export const dynamicParams = true;
-
-// כמו בעמוד הבית: עריכה ב-Supabase Dashboard מופיעה כאן תוך שעה לכל היותר.
-export const revalidate = 3600;
-
-export async function generateStaticParams() {
+export async function projectStaticParams() {
   const projects = await getPortfolioProjects();
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { slug } = await params;
-  const project = await getProject(slug);
+export async function projectMetadata(
+  slug: string,
+  locale: Locale,
+): Promise<Metadata> {
+  const project = await getProject(slug, locale);
   if (!project) return {};
+  const t = getDictionary(locale).project;
   return {
     title: project.title,
     description:
-      project.description ??
-      `${project.title}${project.location ? ` — ${project.location}` : ""}. מתוך תיק העבודות של ליטבק-טואשי עיצוב פנים.`,
+      project.description ?? t.metaFallback(project.title, project.location),
+    alternates: alternates(`/projects/${slug}`, locale),
   };
 }
 
-export default async function ProjectPage({ params }: Params) {
-  const { slug } = await params;
-  const project = await getProject(slug);
+export async function ProjectView({
+  slug,
+  locale,
+}: {
+  slug: string;
+  locale: Locale;
+}) {
+  const project = await getProject(slug, locale);
   if (!project) notFound();
+  const t = getDictionary(locale);
+  const to = (path: string) => localePath(locale, path);
 
   // הבאנר מופיע בראש; אין טעם להציג אותו שוב בתוך הגלריה.
   const gallery = project.gallery.filter(
@@ -57,10 +60,10 @@ export default async function ProjectPage({ params }: Params) {
         <div className="banner-veil absolute inset-0" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8">
           <Link
-            href={render ? "/projects#in-progress" : "/projects"}
+            href={to(render ? "/projects#in-progress" : "/projects")}
             className="text-sm text-canvas/75 transition-colors hover:text-canvas"
           >
-            {render ? "← חזרה לפרויקטים בתהליך" : "← חזרה לכל הפרויקטים"}
+            {render ? t.project.backInProgress : t.project.backAll}
           </Link>
           <h1 className="mt-5 font-display text-4xl font-light text-canvas sm:text-5xl">
             {project.title}
@@ -73,7 +76,7 @@ export default async function ProjectPage({ params }: Params) {
                   |
                 </span>
                 <span>
-                  {categoryLabels[project.category] ?? project.category}
+                  {t.categoryLabels[project.category] ?? project.category}
                 </span>
               </>
             )}
@@ -84,8 +87,7 @@ export default async function ProjectPage({ params }: Params) {
       {render && (
         <div className="mx-auto max-w-3xl px-5 pt-6 sm:px-8">
           <p className="border-s-2 border-brass bg-panel px-5 py-4 text-base leading-relaxed text-ink">
-            הפרויקט נמצא בשלבי תכנון ועיצוב. התמונות מציגות את התכנון, לפני
-            הביצוע.
+            {t.project.inProgressNote}
           </p>
         </div>
       )}
@@ -124,7 +126,7 @@ export default async function ProjectPage({ params }: Params) {
             >
               <Image
                 src={img(name)}
-                alt={`${project.title} — תמונה ${i + 1}`}
+                alt={t.project.imageAlt(project.title, i + 1)}
                 fill
                 sizes={
                   render
@@ -141,15 +143,15 @@ export default async function ProjectPage({ params }: Params) {
       <section className="border-t border-rule bg-panel">
         <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-            אהבתם את מה שראיתם?
+            {t.project.finalTitle}
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
-            נשמח לשמוע על הפרויקט שלכם ולהתאים לו את הפתרון הנכון.
+            {t.project.finalBody}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <ButtonLink href="/contact">צרו קשר</ButtonLink>
-            <ButtonLink href="/projects" variant="outline">
-              {render ? "לכל הפרויקטים" : "עוד פרויקטים"}
+            <ButtonLink href={to("/contact")}>{t.project.contact}</ButtonLink>
+            <ButtonLink href={to("/projects")} variant="outline">
+              {render ? t.project.allProjects : t.project.moreProjects}
             </ButtonLink>
           </div>
         </div>

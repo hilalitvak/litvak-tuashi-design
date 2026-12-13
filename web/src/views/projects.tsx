@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/page-banner";
 import { ButtonLink, ProjectCard, Section } from "@/components/ui";
+import { getDictionary } from "@/lib/dictionaries";
+import { alternates, localePath, type Locale } from "@/lib/i18n";
 import {
   firstParagraph,
   getPortfolioProjects,
@@ -8,17 +10,19 @@ import {
 } from "@/lib/portfolio";
 import { banners } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "פרויקטים",
-  description:
-    "תיק העבודות של ליטבק-טואשי עיצוב פנים — חללים מעוצבים בקפידה ברחבי הארץ.",
-};
+export function projectsMetadata(locale: Locale): Metadata {
+  const t = getDictionary(locale).projects;
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: alternates("/projects", locale),
+  };
+}
 
-// כמו בעמוד הבית: עריכה ב-Supabase Dashboard מופיעה כאן תוך שעה לכל היותר.
-export const revalidate = 3600;
-
-export default async function ProjectsPage() {
-  const all = await getPortfolioProjects();
+export async function ProjectsView({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const to = (path: string) => localePath(locale, path);
+  const all = await getPortfolioProjects(locale);
   const projects = all.filter((p) => !isRender(p));
   const renders = all.filter(isRender);
 
@@ -26,19 +30,18 @@ export default async function ProjectsPage() {
     <>
       <PageBanner
         image={banners.projects}
-        title="הפרויקטים שלנו"
-        subtitle="גלו את תיק העבודות שלנו עם חללים מעוצבים בקפידה"
+        title={t.projects.bannerTitle}
+        subtitle={t.projects.bannerSubtitle}
         priority
       />
 
       <Section>
         <div className="max-w-3xl">
           <h2 className="font-display text-4xl font-light text-ink sm:text-5xl">
-            פרויקטים
+            {t.projects.builtTitle}
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-            פרויקטים שתכננו וביצענו עבור לקוחותינו. התמונות הן צילומים של החללים
-            כפי שנבנו.
+            {t.projects.builtBody}
           </p>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,6 +49,8 @@ export default async function ProjectsPage() {
             <ProjectCard
               key={project.slug}
               project={project}
+              href={to(`/projects/${project.slug}`)}
+              cta={t.card.view}
               excerpt={firstParagraph(project.description)}
             />
           ))}
@@ -66,11 +71,10 @@ export default async function ProjectsPage() {
                 id="in-progress-title"
                 className="font-display text-4xl font-light text-ink sm:text-5xl"
               >
-                פרויקטים בתהליך
+                {t.projects.inProgressTitle}
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-                פרויקטים שנמצאים כעת בשלבי תכנון ועיצוב בסטודיו. התמונות מציגות
-                את התכנון, לפני הביצוע.
+                {t.projects.inProgressBody}
               </p>
             </div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -78,8 +82,10 @@ export default async function ProjectsPage() {
                 <ProjectCard
                   key={project.slug}
                   project={project}
+                  href={to(`/projects/${project.slug}`)}
+                  cta={t.card.viewInProgress}
                   excerpt={firstParagraph(project.description)}
-                  badge="בתהליך"
+                  badge={t.projects.badge}
                 />
               ))}
             </div>
@@ -90,13 +96,13 @@ export default async function ProjectsPage() {
       <section className="border-t border-rule bg-panel">
         <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-            מוכנים ליצור את הסיפור שלכם?
+            {t.projects.finalTitle}
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
-            בואו נעבוד יחד כדי להפוך את החלל שלכם למשהו יוצא דופן
+            {t.projects.finalBody}
           </p>
           <div className="mt-6">
-            <ButtonLink href="/contact">התחילו את הפרויקט שלכם</ButtonLink>
+            <ButtonLink href={to("/contact")}>{t.projects.cta}</ButtonLink>
           </div>
         </div>
       </section>

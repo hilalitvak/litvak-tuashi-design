@@ -2,9 +2,21 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { publications as publicationsData } from "@/lib/site";
+import type { Dictionary } from "@/lib/dictionaries";
+import type { publications as publicationImages } from "@/lib/site";
 
-type Publication = (typeof publicationsData)[number];
+/** תמונת הכתבה (מ-site.ts) יחד עם הטקסטים שלה בשפת העמוד (מהמילון). */
+type Publication = (typeof publicationImages)[number] &
+  Dictionary["publications"][number];
+
+/** הכיתובים של החלונית. פונקציות לא עוברות לרכיב לקוח, ולכן מחרוזות. */
+export type ViewerLabels = {
+  articlePrefix: string;
+  articleFallback: string;
+  zoomIn: string;
+  zoomOut: string;
+  close: string;
+};
 
 /**
  * רשת הפרסומים וחלונית התצוגה שלהם.
@@ -14,7 +26,14 @@ type Publication = (typeof publicationsData)[number];
  * לגודל המקורי כדי לקרוא את הטקסט ולגלול בתוכו, ולסגור בכפתור, ב-Esc או
  * בלחיצה על הרקע. הקישור ל-href נשאר, כך שבלי JavaScript הכתבה עדיין נפתחת.
  */
-export function PublicationsGallery({ items }: { items: Publication[] }) {
+export function PublicationsGallery({
+  items,
+  labels,
+}: {
+  items: Publication[];
+  labels: ViewerLabels;
+}) {
+  const articleLabel = (title: string) => `${labels.articlePrefix} "${title}"`;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<Publication | null>(null);
   const [zoomed, setZoomed] = useState(false);
@@ -50,7 +69,7 @@ export function PublicationsGallery({ items }: { items: Publication[] }) {
             >
               <Image
                 src={item.image}
-                alt={`הכתבה "${item.title}"`}
+                alt={articleLabel(item.title)}
                 width={item.width}
                 height={item.height}
                 sizes="(min-width: 1024px) 490px, (min-width: 640px) 50vw, 100vw"
@@ -74,7 +93,9 @@ export function PublicationsGallery({ items }: { items: Publication[] }) {
 
       <dialog
         ref={dialogRef}
-        aria-label={current ? `הכתבה "${current.title}"` : "כתבה"}
+        aria-label={
+          current ? articleLabel(current.title) : labels.articleFallback
+        }
         onClose={() => setCurrent(null)}
         // לחיצה על הרקע (ה-dialog עצמו, מחוץ לתוכן) סוגרת.
         onClick={(e) => {
@@ -100,12 +121,12 @@ export function PublicationsGallery({ items }: { items: Publication[] }) {
                   aria-pressed={zoomed}
                   className="rounded-sm border border-white/30 px-3 py-1.5 text-sm transition-colors hover:bg-white/10"
                 >
-                  {zoomed ? "הקטנה" : "הגדלה"}
+                  {zoomed ? labels.zoomOut : labels.zoomIn}
                 </button>
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="סגירה"
+                  aria-label={labels.close}
                   className="grid h-9 w-9 place-items-center rounded-sm text-2xl leading-none transition-colors hover:bg-white/10"
                 >
                   ×
@@ -126,7 +147,7 @@ export function PublicationsGallery({ items }: { items: Publication[] }) {
             >
               <Image
                 src={current.image}
-                alt={`הכתבה "${current.title}"`}
+                alt={articleLabel(current.title)}
                 width={current.width}
                 height={current.height}
                 sizes="100vw"

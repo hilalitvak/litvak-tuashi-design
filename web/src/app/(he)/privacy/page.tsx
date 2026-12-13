@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal";
+import { he } from "@/lib/dictionaries/he";
+import { alternates } from "@/lib/i18n";
 import { STUDIO_NAME_FULL, contact } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "מדיניות פרטיות",
   description: `כיצד ${STUDIO_NAME_FULL} אוספת, משתמשת ושומרת על המידע שלכם.`,
+  alternates: alternates("/privacy", "he"),
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="מדיניות פרטיות" updated="14 בנובמבר 2026">
+    <LegalPage
+      title="מדיניות פרטיות"
+      updated="14 בנובמבר 2026"
+      updatedLabel={he.legal.updated}
+    >
       <LegalSection heading="מי אנחנו">
         <p>
           {STUDIO_NAME_FULL} (להלן &quot;אנחנו&quot;) מפעילה את האתר הזה. המסמך
@@ -19,14 +26,17 @@ export default function PrivacyPage() {
         </p>
         <p>
           לכל שאלה בנושא פרטיות אפשר לפנות אלינו במייל{" "}
-          <a href={`mailto:${contact.emails[0].address}`}>{contact.emails[0].address}</a>.
+          <a href={`mailto:${contact.emails[0].address}`}>
+            {contact.emails[0].address}
+          </a>
+          .
         </p>
       </LegalSection>
 
       <LegalSection heading="איזה מידע נאסף">
         <p>
-          <strong>האתר עצמו לא אוסף מידע אישי.</strong> אין בו טפסים, אין
-          הרשמה ואין התחברות.
+          <strong>האתר עצמו לא אוסף מידע אישי.</strong> אין בו טפסים, אין הרשמה
+          ואין התחברות.
         </p>
         <p>
           <strong>כשאתם פונים אלינו.</strong> פנייה בוואטסאפ, בטלפון או במייל
@@ -61,10 +71,10 @@ export default function PrivacyPage() {
 
       <LegalSection heading="היכן המידע נשמר">
         <p>
-          האתר מתארח אצל <a href="https://vercel.com">Vercel</a>, ותמונות
-          ופרטי הפרויקטים שבתיק העבודות נשמרים אצל{" "}
-          <a href="https://supabase.com">Supabase</a>. אצל Supabase לא נשמר
-          מידע על מבקרי האתר.
+          האתר מתארח אצל <a href="https://vercel.com">Vercel</a>, ותמונות ופרטי
+          הפרויקטים שבתיק העבודות נשמרים אצל{" "}
+          <a href="https://supabase.com">Supabase</a>. אצל Supabase לא נשמר מידע
+          על מבקרי האתר.
         </p>
       </LegalSection>
 
@@ -85,8 +95,10 @@ export default function PrivacyPage() {
         </ul>
         <p>
           פנייה במייל אל{" "}
-          <a href={`mailto:${contact.emails[0].address}`}>{contact.emails[0].address}</a> תיענה
-          תוך זמן סביר.
+          <a href={`mailto:${contact.emails[0].address}`}>
+            {contact.emails[0].address}
+          </a>{" "}
+          תיענה תוך זמן סביר.
         </p>
       </LegalSection>
 
@@ -97,16 +109,16 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection heading="שינויים במדיניות">
-        <p>
-          אם נעדכן את המדיניות, נשנה את תאריך העדכון בראש העמוד.
-        </p>
+        <p>אם נעדכן את המדיניות, נשנה את תאריך העדכון בראש העמוד.</p>
       </LegalSection>
 
       <LegalSection heading="יצירת קשר">
         <p>
-          {STUDIO_NAME_FULL}, {contact.address.join(", ")}
+          {STUDIO_NAME_FULL}, {he.contactPage.address}
           <br />
-          <a href={`mailto:${contact.emails[0].address}`}>{contact.emails[0].address}</a>
+          <a href={`mailto:${contact.emails[0].address}`}>
+            {contact.emails[0].address}
+          </a>
           <br />
           <span dir="ltr">{contact.phones[0].display}</span>
         </p>

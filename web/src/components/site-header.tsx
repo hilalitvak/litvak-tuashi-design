@@ -4,10 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { STUDIO_NAME_EN, nav } from "@/lib/site";
+import type { Dictionary } from "@/lib/dictionaries";
+import { basePath, localePath, type Locale } from "@/lib/i18n";
 
-export function SiteHeader() {
+export function SiteHeader({
+  locale,
+  nav,
+  labels,
+}: {
+  locale: Locale;
+  nav: Dictionary["nav"];
+  labels: Dictionary["header"];
+}) {
   const pathname = usePathname();
+  // הנתיב בלי /en — ההשוואות למטה נכתבו פעם אחת לשתי השפות.
+  const path = basePath(pathname);
+  const otherLocale: Locale = locale === "he" ? "en" : "he";
   // התפריט הנייד זוכר באיזה עמוד נפתח, ונחשב פתוח רק שם — כך מעבר עמוד
   // סוגר אותו בלי setState בתוך effect (שגורם לרינדור כפול).
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -25,8 +37,7 @@ export function SiteHeader() {
   // בשאר, ואחרי גלילה, היא פס כהה — הפס הבהיר נבלע ברקע ונראה כבד מדי.
   // בשני המצבים הלוגו והניווט בהירים.
   const heroPages = ["/", "/about", "/projects", "/process", "/contact"];
-  const hasHero =
-    heroPages.includes(pathname) || pathname.startsWith("/projects/");
+  const hasHero = heroPages.includes(path) || path.startsWith("/projects/");
   const onImage = hasHero && !scrolled && !open;
 
   return (
@@ -39,13 +50,13 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
-          href="/"
+          href={localePath(locale, "/")}
           className="shrink-0"
-          aria-label={`${STUDIO_NAME_EN} — לעמוד הבית`}
+          aria-label={labels.homeAria}
         >
           <Image
             src="/logo-white.png"
-            alt={STUDIO_NAME_EN}
+            alt=""
             width={470}
             height={170}
             priority
@@ -60,12 +71,12 @@ export function SiteHeader() {
             const active = item.href.includes("#")
               ? false
               : item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+                ? path === "/"
+                : path.startsWith(item.href);
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                href={localePath(locale, item.href)}
                 aria-current={active ? "page" : undefined}
                 className={`text-[15px] tracking-wide transition-colors ${
                   active ? "text-sand" : "text-white/80 hover:text-white"
@@ -78,12 +89,23 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* מעבר שפה: אותו עמוד בשפה השנייה. <a> ולא Link, כי לכל שפה
+              layout שורש משלה (lang ו-dir), והמעבר טוען את העמוד מחדש ממילא. */}
+          <a
+            href={localePath(otherLocale, path)}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+            aria-label={labels.switchAria}
+            className="rounded-sm border border-white/30 px-3 py-1.5 text-sm text-white/85 transition-colors hover:border-white hover:text-white"
+          >
+            {labels.switchLabel}
+          </a>
           <button
             type="button"
             onClick={() => setOpenOn(open ? null : pathname)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "סגירת התפריט" : "פתיחת התפריט"}
+            aria-label={open ? labels.closeMenu : labels.openMenu}
             className="grid h-10 w-10 place-items-center text-white md:hidden"
           >
             <span className="relative block h-4 w-6">
@@ -115,7 +137,7 @@ export function SiteHeader() {
           {nav.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={localePath(locale, item.href)}
               className="block border-b border-white/10 py-4 text-base text-white/90"
             >
               {item.label}

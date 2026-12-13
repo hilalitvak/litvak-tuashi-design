@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { getDictionary } from "@/lib/dictionaries";
+import { alternates, type Locale } from "@/lib/i18n";
 import { img } from "@/lib/images";
 import { banners, contact } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "צור קשר",
-  description:
-    "פנו אלינו לדיון בפרויקט שלכם או לקביעת פגישת ייעוץ — ליטבק-טואשי עיצוב פנים.",
-};
+export function contactMetadata(locale: Locale): Metadata {
+  const t = getDictionary(locale).contactPage;
+  return {
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: alternates("/contact", locale),
+  };
+}
 
-export default function ContactPage() {
+export function ContactView({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
   return (
     // עמוד אחד, מסך אחד. הוואטסאפ במרכז כי זו הפנייה שבאמת קורית;
     // הטלפון והמייל מתחתיו למי שמעדיף, והמיקום בשוליים.
@@ -31,10 +37,10 @@ export default function ContactPage() {
 
       <div className="relative mx-auto w-full max-w-xl px-5 py-14 text-center sm:px-8">
         <h1 className="font-display text-3xl font-light text-white sm:text-4xl">
-          דברו איתנו
+          {t.contactPage.title}
         </h1>
         <p className="mx-auto mt-4 max-w-md leading-relaxed text-white/85">
-          הדרך המהירה ביותר להגיע אלינו. בחרו למי לפנות ונחזור אליכם בהקדם.
+          {t.contactPage.body}
         </p>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -42,7 +48,7 @@ export default function ContactPage() {
             <WhatsAppButton
               key={phone.href}
               number={phone.whatsapp}
-              owner={phone.owner}
+              label={t.whatsappWith(t.people[phone.owner])}
               size="large"
             />
           ))}
@@ -54,7 +60,7 @@ export default function ContactPage() {
             return (
               <div key={phone.href}>
                 <p className="text-sm tracking-widest text-sand sm:text-base">
-                  {phone.owner}
+                  {t.people[phone.owner]}
                 </p>
                 <a
                   href={`tel:${phone.href}`}
@@ -78,7 +84,7 @@ export default function ContactPage() {
         </div>
 
         <p className="mt-14 text-base text-white/70 sm:text-lg">
-          {contact.address.join(", ")}
+          {t.contactPage.address}
         </p>
       </div>
     </section>

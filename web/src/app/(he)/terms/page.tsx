@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal";
+import { he } from "@/lib/dictionaries/he";
+import { alternates } from "@/lib/i18n";
 import { STUDIO_NAME_FULL, contact } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "תנאי שימוש",
   description: `התנאים לשימוש באתר של ${STUDIO_NAME_FULL}.`,
+  alternates: alternates("/terms", "he"),
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="תנאי שימוש" updated="14 בנובמבר 2026">
+    <LegalPage
+      title="תנאי שימוש"
+      updated="14 בנובמבר 2026"
+      updatedLabel={he.legal.updated}
+    >
       <LegalSection heading="כללי">
         <p>
           התנאים האלה חלים על השימוש באתר של {STUDIO_NAME_FULL}. שימוש באתר
@@ -19,9 +26,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection heading="מה האתר הזה">
-        <p>
-          האתר מציג את עבודות הסטודיו ומאפשר ליצור אתנו קשר.
-        </p>
+        <p>האתר מציג את עבודות הסטודיו ומאפשר ליצור אתנו קשר.</p>
         <p>
           התוכן באתר הוא מידע כללי על שירותינו ואינו מהווה הצעה מחייבת. תנאי
           התקשרות נקבעים בהסכם נפרד בכתב לכל פרויקט.
@@ -31,13 +36,13 @@ export default function TermsPage() {
       <LegalSection heading="קניין רוחני">
         <p>
           <strong>שלנו.</strong> הצילומים, ההדמיות, התוכניות, הטקסטים והעיצוב
-          באתר הם קניינם של {STUDIO_NAME_FULL} או של מי מטעמה. אין להעתיק,
-          לשכפל או לעשות בהם שימוש מסחרי ללא אישור בכתב.
+          באתר הם קניינם של {STUDIO_NAME_FULL} או של מי מטעמה. אין להעתיק, לשכפל
+          או לעשות בהם שימוש מסחרי ללא אישור בכתב.
         </p>
         <p>
-          <strong>שלכם.</strong> קבצים שאתם שולחים לנו נשארים שלכם. אתם
-          מאשרים לנו להשתמש בהם לצורך ביצוע הפרויקט בלבד. פרסום של תמונות
-          הפרויקט שלכם באתר או ברשתות ייעשה רק בהסכמתכם.
+          <strong>שלכם.</strong> קבצים שאתם שולחים לנו נשארים שלכם. אתם מאשרים
+          לנו להשתמש בהם לצורך ביצוע הפרויקט בלבד. פרסום של תמונות הפרויקט שלכם
+          באתר או ברשתות ייעשה רק בהסכמתכם.
         </p>
       </LegalSection>
 
@@ -72,9 +77,11 @@ export default function TermsPage() {
 
       <LegalSection heading="יצירת קשר">
         <p>
-          {STUDIO_NAME_FULL}, {contact.address.join(", ")}
+          {STUDIO_NAME_FULL}, {he.contactPage.address}
           <br />
-          <a href={`mailto:${contact.emails[0].address}`}>{contact.emails[0].address}</a>
+          <a href={`mailto:${contact.emails[0].address}`}>
+            {contact.emails[0].address}
+          </a>
         </p>
         <p>
           ראו גם את <Link href="/privacy">מדיניות הפרטיות</Link>.

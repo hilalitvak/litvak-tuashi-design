@@ -3,19 +3,19 @@ import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
 import { ScrollToHash } from "@/components/scroll-to-hash";
 import { ButtonLink, ProjectCard, SectionHeading } from "@/components/ui";
+import { getDictionary } from "@/lib/dictionaries";
+import { alternates, localePath, type Locale } from "@/lib/i18n";
 import { getPortfolioProjects, isRender } from "@/lib/portfolio";
-import { banners, founders } from "@/lib/site";
-
-// הפרויקטים נערכים ב-Supabase Dashboard, בלי פעולה באתר שתרענן את העמוד.
-// לכן העמוד נבנה מחדש לכל היותר פעם בשעה, בבקשה הראשונה אחרי שהשעה עברה.
-export const revalidate = 3600;
+import { banners, founderPhotos } from "@/lib/site";
 
 // כמה פרויקטים מוצגים בעמוד הבית. כולם מופיעים בעמוד /projects, באותו סדר.
 const HOME_PROJECT_COUNT = 4;
 
-export default async function HomePage() {
+export async function HomeView({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const to = (path: string) => localePath(locale, path);
   // הדמיות לא מוצגות בעמוד הבית — רק פרויקטים שבוצעו.
-  const projects = (await getPortfolioProjects())
+  const projects = (await getPortfolioProjects(locale))
     .filter((p) => !isRender(p))
     .slice(0, HOME_PROJECT_COUNT);
 
@@ -24,21 +24,21 @@ export default async function HomePage() {
       <ScrollToHash />
       <PageBanner
         image={banners.home}
-        alt="בית מודרני בגוון אבן בהירה עם חזית זכוכית ווילונות שקופים, ושביל אבן בין צמחייה אל הכניסה"
-        subtitle="ליטבק-טואשי | עיצוב פנים"
-        title="הופכים חללים לחוויות יוצאות דופן"
+        alt={t.home.bannerAlt}
+        subtitle={t.home.studioLine}
+        title={t.home.title}
         full
         priority
       >
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <ButtonLink href="/projects" onDark>
-            צפו בפרויקטים שלנו
+          <ButtonLink href={to("/projects")} onDark>
+            {t.home.ctaProjects}
           </ButtonLink>
-          <ButtonLink href="/about" variant="outline" onDark>
-            הכירו את המעצבים
+          <ButtonLink href={to("/about")} variant="outline" onDark>
+            {t.home.ctaDesigners}
           </ButtonLink>
-          <ButtonLink href="/contact" variant="outline" onDark>
-            צרו קשר
+          <ButtonLink href={to("/contact")} variant="outline" onDark>
+            {t.home.ctaContact}
           </ButtonLink>
         </div>
       </PageBanner>
@@ -51,17 +51,22 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
           <SectionHeading
             small
-            title="הפרויקטים שלנו"
-            body="חללים מעוצבים בקפידה ברחבי הארץ. לחצו על פרויקט לצפייה בגלריה המלאה."
+            title={t.home.projectsTitle}
+            body={t.home.projectsBody}
           />
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                href={to(`/projects/${project.slug}`)}
+                cta={t.card.view}
+              />
             ))}
           </div>
           <div className="mt-8 text-center">
-            <ButtonLink href="/projects" variant="outline">
-              לכל הפרויקטים
+            <ButtonLink href={to("/projects")} variant="outline">
+              {t.home.allProjects}
             </ButtonLink>
           </div>
         </div>
@@ -70,14 +75,14 @@ export default async function HomePage() {
       {/* המעצבים — טיזר בלבד; הביוגרפיות המלאות בעמוד אודות. */}
       <section id="designers" className="scroll-mt-16">
         <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-12">
-          <SectionHeading small title="הכירו את המעצבים" />
+          <SectionHeading small title={t.home.designersTitle} />
 
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
-            {founders.map((person) => (
+            {t.founders.map((person, i) => (
               <article key={person.name} className="flex items-center gap-5">
                 <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-sm border border-rule bg-panel">
                   <Image
-                    src={person.photo}
+                    src={founderPhotos[i]}
                     alt={person.name}
                     fill
                     sizes="112px"
@@ -95,8 +100,8 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-8 text-center">
-            <ButtonLink href="/about" variant="outline">
-              קראו עלינו עוד
+            <ButtonLink href={to("/about")} variant="outline">
+              {t.home.readMore}
             </ButtonLink>
           </div>
         </div>
@@ -105,22 +110,26 @@ export default async function HomePage() {
       <section className="border-t border-rule bg-panel">
         <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-            מוכנים ליצור את הסיפור שלכם?
+            {t.home.finalTitle}
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
-            בואו נעבוד יחד כדי להפוך את החלל שלכם למשהו יוצא דופן.
+            {t.home.finalBody}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <ButtonLink href="/contact">דברו איתנו</ButtonLink>
+            <ButtonLink href={to("/contact")}>{t.home.finalCta}</ButtonLink>
             <Link
-              href="/process"
+              href={to("/process")}
               className="inline-flex items-center px-2 py-3 text-sm tracking-wide text-ink-soft transition-colors hover:text-brass"
             >
-              איך זה עובד? ←
+              {t.home.howItWorks}
             </Link>
           </div>
         </div>
       </section>
     </>
   );
+}
+
+export function homeMetadata(locale: Locale) {
+  return { alternates: alternates("/", locale) };
 }
