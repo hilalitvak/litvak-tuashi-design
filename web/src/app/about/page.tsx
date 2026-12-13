@@ -77,7 +77,7 @@ export default function AboutPage() {
         <p className="mt-10 text-center">
           <a
             href="#publications"
-            className="group inline-flex items-center gap-2 text-sm text-brass transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-2 text-base text-brass sm:text-lg transition-colors hover:text-ink"
           >
             ראו למטה: פרסומים בתקשורת
             <span
