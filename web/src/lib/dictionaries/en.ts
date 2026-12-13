@@ -33,6 +33,7 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
+    instagram: "Instagram",
   },
 
   categoryLabels: {
@@ -52,6 +53,7 @@ export const en: Dictionary = {
   },
 
   whatsappWith: (name: string) => `WhatsApp ${name}`,
+  instagramOf: (name: string) => `${name} on Instagram`,
 
   home: {
     bannerAlt:

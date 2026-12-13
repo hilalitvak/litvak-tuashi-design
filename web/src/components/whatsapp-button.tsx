@@ -16,7 +16,34 @@ export function WhatsAppIcon({
   );
 }
 
-/** כפתור פתיחת שיחת וואטסאפ. הקישור נפתח בלשונית נפרדת. */
+/** כפתור קישור חיצוני בעיצוב אחיד — וואטסאפ, אינסטגרם. נפתח בלשונית נפרדת. */
+export function ContactButton({
+  href,
+  icon: Icon,
+  label,
+  size = "default",
+}: {
+  href: string;
+  icon: (props: { className?: string }) => React.ReactNode;
+  label: string;
+  size?: "default" | "large";
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center justify-center gap-2.5 rounded-sm border border-rule bg-canvas text-ink transition-colors hover:border-brass hover:text-brass ${
+        size === "large" ? "px-6 py-4 text-base" : "px-4 py-2.5 text-sm"
+      }`}
+    >
+      <Icon className={size === "large" ? "h-5 w-5" : "h-4 w-4"} />
+      {label}
+    </a>
+  );
+}
+
+/** כפתור פתיחת שיחת וואטסאפ. */
 export function WhatsAppButton({
   number,
   label,
@@ -28,16 +55,11 @@ export function WhatsAppButton({
   size?: "default" | "large";
 }) {
   return (
-    <a
+    <ContactButton
       href={`https://wa.me/${number}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 rounded-sm border border-rule bg-canvas text-ink transition-colors hover:border-brass hover:text-brass ${
-        size === "large" ? "px-6 py-4 text-base" : "px-4 py-2.5 text-sm"
-      }`}
-    >
-      <WhatsAppIcon className={size === "large" ? "h-5 w-5" : "h-4 w-4"} />
-      {label}
-    </a>
+      icon={WhatsAppIcon}
+      label={label}
+      size={size}
+    />
   );
 }

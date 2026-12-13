@@ -62,6 +62,7 @@ export function RootShell({
           locale={locale}
           studioName={t.studioName}
           labels={t.footer}
+          people={t.people}
         />
       </body>
     </html>

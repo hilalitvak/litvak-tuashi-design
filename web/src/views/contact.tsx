@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramIcon, instagramUrl } from "@/components/instagram-icon";
+import { ContactButton, WhatsAppButton } from "@/components/whatsapp-button";
 import { getDictionary } from "@/lib/dictionaries";
 import { alternates, type Locale } from "@/lib/i18n";
 import { img } from "@/lib/images";
@@ -49,6 +50,15 @@ export function ContactView({ locale }: { locale: Locale }) {
               key={phone.href}
               number={phone.whatsapp}
               label={t.whatsappWith(t.people[phone.owner])}
+              size="large"
+            />
+          ))}
+          {contact.instagram.map((account) => (
+            <ContactButton
+              key={account.handle}
+              href={instagramUrl(account.handle)}
+              icon={InstagramIcon}
+              label={t.instagramOf(t.people[account.owner])}
               size="large"
             />
           ))}

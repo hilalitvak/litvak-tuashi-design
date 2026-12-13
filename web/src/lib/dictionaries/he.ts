@@ -34,6 +34,7 @@ export const he = {
     rights: "כל הזכויות שמורות.",
     privacy: "מדיניות פרטיות",
     terms: "תנאי שימוש",
+    instagram: "אינסטגרם",
   },
 
   categoryLabels: {
@@ -53,6 +54,7 @@ export const he = {
   } as Record<string, string>,
 
   whatsappWith: (name: string) => `וואטסאפ עם ${name}`,
+  instagramOf: (name: string) => `האינסטגרם של ${name}`,
 
   home: {
     bannerAlt:
