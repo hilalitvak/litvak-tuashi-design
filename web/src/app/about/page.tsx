@@ -26,9 +26,9 @@ export default function AboutPage() {
           הכירו את המעצבים
         </h1>
         <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-ink-soft">
-          {STUDIO_NAME_FULL} הוקם ב-2012 על ידי סיגל ליטבק ובן טואשי. שני
-          מעצבים בעלי סגנונות שונים אך משלימים, מתוך חזון משותף ליצור מרחבים
-          שמבטאים ייחודיות, הרמוניה ופונקציונליות אמיתית. הסטודיו ממוקם בחולון.
+          {STUDIO_NAME_FULL} הוקם ב-2012 על ידי סיגל ליטבק ובן טואשי. שני מעצבים
+          בעלי סגנונות שונים אך משלימים, מתוך חזון משותף ליצור מרחבים שמבטאים
+          ייחודיות, הרמוניה ופונקציונליות אמיתית. הסטודיו ממוקם בחולון.
         </p>
       </header>
 
@@ -65,6 +65,23 @@ export default function AboutPage() {
         ))}
       </div>
 
+      {/* הזמנה לגלול: הפרסומים בתחתית העמוד, ומי שקורא על המעצבים
+          לא אמור לפספס אותם. */}
+      <p className="mt-10 text-center">
+        <a
+          href="#publications"
+          className="group inline-flex items-center gap-2 text-sm text-brass transition-colors hover:text-ink"
+        >
+          ראו למטה: פרסומים בתקשורת
+          <span
+            aria-hidden
+            className="inline-block transition-transform group-hover:translate-y-0.5"
+          >
+            ↓
+          </span>
+        </a>
+      </p>
+
       <div className="rule-line mt-14" />
 
       <div className="mt-12 grid gap-8 sm:grid-cols-3">
@@ -85,20 +102,17 @@ export default function AboutPage() {
         בשני טורים מדורגים (CSS columns) — כך כתבה לאורך וכתבה לרוחב יושבות
         זו לצד זו בלי חיתוך ובלי רווחים ריקים.
       */}
-      <section id="publications" className="mt-16" aria-labelledby="publications-title">
-        <div className="text-center">
-          <p className="text-xs tracking-[0.3em] text-brass">בתקשורת</p>
-          <h2
-            id="publications-title"
-            className="mt-3 font-display text-3xl font-light text-ink sm:text-4xl"
-          >
-            פרסומים
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
-            פרויקטים של הסטודיו שפורסמו במגזינים ובאתרי עיצוב. לחיצה על כתבה
-            פותחת אותה בגודל מלא.
-          </p>
-        </div>
+      <section
+        id="publications"
+        className="mt-16 scroll-mt-20"
+        aria-labelledby="publications-title"
+      >
+        <h2
+          id="publications-title"
+          className="text-center font-display text-3xl font-light text-ink sm:text-4xl"
+        >
+          פרסומים בתקשורת
+        </h2>
 
         <ul className="mt-12 gap-x-12 sm:columns-2">
           {publications.map((item) => (
