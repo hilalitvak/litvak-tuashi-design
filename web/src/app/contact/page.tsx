@@ -53,12 +53,12 @@ export default function ContactPage() {
             const email = contact.emails.find((e) => e.owner === phone.owner);
             return (
               <div key={phone.href}>
-                <p className="text-xs tracking-widest text-sand">
+                <p className="text-sm tracking-widest text-sand sm:text-base">
                   {phone.owner}
                 </p>
                 <a
                   href={`tel:${phone.href}`}
-                  className="mt-2 block text-sm text-white transition-colors hover:text-sand"
+                  className="mt-2 block text-base text-white transition-colors hover:text-sand sm:text-lg"
                   dir="ltr"
                 >
                   {phone.display}
@@ -66,7 +66,7 @@ export default function ContactPage() {
                 {email && (
                   <a
                     href={`mailto:${email.address}`}
-                    className="mt-1 block text-sm text-white transition-colors hover:text-sand"
+                    className="mt-1 block text-base text-white transition-colors hover:text-sand sm:text-lg"
                     dir="ltr"
                   >
                     {email.address}
@@ -77,7 +77,7 @@ export default function ContactPage() {
           })}
         </div>
 
-        <p className="mt-14 text-sm text-white/70">
+        <p className="mt-14 text-base text-white/70 sm:text-lg">
           {contact.address.join(", ")}
         </p>
       </div>
