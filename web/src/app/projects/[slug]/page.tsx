@@ -38,12 +38,14 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   // הבאנר מופיע בראש; אין טעם להציג אותו שוב בתוך הגלריה.
-  const gallery = project.gallery.filter((name) => name !== project.banner_image);
+  const gallery = project.gallery.filter(
+    (name) => name !== project.banner_image,
+  );
   const render = isRender(project);
 
   return (
     <>
-      <section className="relative flex min-h-[50vh] items-end overflow-hidden pt-16">
+      <section className="relative flex min-h-[40vh] items-end overflow-hidden pt-16">
         <Image
           src={img(project.banner_image)}
           alt={project.title}
@@ -53,7 +55,7 @@ export default async function ProjectPage({ params }: Params) {
           className="object-cover"
         />
         <div className="banner-veil absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8">
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8">
           <Link
             href={render ? "/projects#in-progress" : "/projects"}
             className="text-sm text-canvas/75 transition-colors hover:text-canvas"
@@ -80,7 +82,7 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       {render && (
-        <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8">
+        <div className="mx-auto max-w-3xl px-5 pt-6 sm:px-8">
           <p className="border-s-2 border-brass bg-panel px-5 py-4 text-base leading-relaxed text-ink">
             הפרויקט נמצא בשלבי תכנון ועיצוב. התמונות מציגות את התכנון, לפני
             הביצוע.
@@ -89,7 +91,7 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {project.description && (
-        <section className="mx-auto max-w-3xl space-y-5 px-5 py-10 sm:px-8">
+        <section className="mx-auto max-w-3xl space-y-5 px-5 py-6 sm:px-8">
           {/* שורה ריקה בתיאור (ב-Supabase) מפרידה בין פסקאות. */}
           {project.description
             .split(/\n\s*\n/)
@@ -103,7 +105,7 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      <section className="mx-auto max-w-7xl px-5 pb-24 pt-8 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 pb-14 pt-8 sm:px-8">
         <div
           className={`grid gap-4 sm:grid-cols-2 ${render ? "lg:grid-cols-3" : ""}`}
         >
@@ -137,14 +139,14 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             אהבתם את מה שראיתם?
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
             נשמח לשמוע על הפרויקט שלכם ולהתאים לו את הפתרון הנכון.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
             <ButtonLink href="/contact">צרו קשר</ButtonLink>
             <ButtonLink href="/projects" variant="outline">
               {render ? "לכל הפרויקטים" : "עוד פרויקטים"}

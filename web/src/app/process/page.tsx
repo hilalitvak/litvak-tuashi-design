@@ -26,12 +26,9 @@ export default function ProcessPage() {
           body="הגישה היעילה שלנו מבטיחה שכל פרויקט יבוצע בדיוק ובאלגנטיות"
         />
 
-        <ol className="mx-auto mt-16 max-w-3xl">
+        <ol className="mx-auto mt-10 max-w-3xl">
           {processSteps.map((step, i) => (
-            <li
-              key={step.title}
-              className="relative flex gap-6 pb-12 last:pb-0"
-            >
+            <li key={step.title} className="relative flex gap-6 pb-8 last:pb-0">
               {/* קו הזמן האנכי — מסתיים בשלב האחרון */}
               {i < processSteps.length - 1 && (
                 <span
@@ -56,7 +53,7 @@ export default function ProcessPage() {
       </Section>
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             מוכנים להתחיל את המסע שלכם?
           </h2>
@@ -64,7 +61,7 @@ export default function ProcessPage() {
             בואו נקבע פגישת ייעוץ כדי לדון בפרויקט שלכם ולראות כיצד נוכל להגשים
             את החזון שלכם.
           </p>
-          <div className="mt-10">
+          <div className="mt-6">
             <ButtonLink href="/contact">קבעו פגישת ייעוץ</ButtonLink>
           </div>
         </div>

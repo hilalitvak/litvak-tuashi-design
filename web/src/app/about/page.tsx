@@ -29,7 +29,7 @@ export default function AboutPage() {
         subtitle={TAGLINE}
         priority
       />
-      <div className="mx-auto max-w-5xl px-5 pb-16 pt-10 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 pb-10 pt-6 sm:px-8">
         <header className="text-center">
           <p className="mx-auto max-w-2xl leading-relaxed text-ink-soft">
             {STUDIO_NAME_FULL} הוקם ב-2012 על ידי סיגל ליטבק ובן טואשי. שני
@@ -40,7 +40,7 @@ export default function AboutPage() {
         </header>
 
         {/* פורטרט וטקסט זה לצד זה — קומפקטי בהרבה מתמונה מעל טקסט. */}
-        <div className="mt-14 grid gap-10 sm:grid-cols-2">
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
           {founders.map((person) => (
             <article key={person.name} className="flex gap-5">
               <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-sm border border-rule bg-panel">
@@ -74,7 +74,7 @@ export default function AboutPage() {
 
         {/* הזמנה לגלול: הפרסומים בתחתית העמוד, ומי שקורא על המעצבים
           לא אמור לפספס אותם. */}
-        <p className="mt-10 text-center">
+        <p className="mt-6 text-center">
           <a
             href="#publications"
             className="group inline-flex items-center gap-2 text-base text-brass sm:text-lg transition-colors hover:text-ink"
@@ -89,9 +89,9 @@ export default function AboutPage() {
           </a>
         </p>
 
-        <div className="rule-line mt-14" />
+        <div className="rule-line mt-8" />
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-3">
+        <div className="mt-8 grid gap-8 sm:grid-cols-3">
           {values.map((value) => (
             <div key={value.title}>
               <h2 className="font-display text-base text-brass">
@@ -104,7 +104,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="rule-line mt-14" />
+        <div className="rule-line mt-8" />
 
         {/*
         פרסומים בסגנון עמוד מגזין: תמונות גדולות ביחס המקורי שלהן, בלי מסגרת,
@@ -113,7 +113,7 @@ export default function AboutPage() {
       */}
         <section
           id="publications"
-          className="mt-16 scroll-mt-20"
+          className="mt-10 scroll-mt-20"
           aria-labelledby="publications-title"
         >
           <h2
@@ -126,7 +126,7 @@ export default function AboutPage() {
           <PublicationsGallery items={publications} />
         </section>
 
-        <div className="mt-14 text-center">
+        <div className="mt-8 text-center">
           <ButtonLink href="/contact">דברו איתנו</ButtonLink>
         </div>
       </div>
