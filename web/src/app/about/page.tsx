@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PublicationsGallery } from "@/components/publications-gallery";
 import { ButtonLink } from "@/components/ui";
 import {
   STUDIO_NAME_FULL,
@@ -114,39 +115,7 @@ export default function AboutPage() {
           פרסומים בתקשורת
         </h2>
 
-        <ul className="mt-12 gap-x-12 sm:columns-2">
-          {publications.map((item) => (
-            <li key={item.image} className="mb-14 break-inside-avoid">
-              <a
-                href={item.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <Image
-                  src={item.image}
-                  alt={`הכתבה "${item.title}"`}
-                  width={item.width}
-                  height={item.height}
-                  sizes="(min-width: 1024px) 490px, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full shadow-[0_24px_48px_-24px_rgba(28,27,25,0.45)] transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_32px_56px_-24px_rgba(28,27,25,0.55)]"
-                />
-                {/* כיתוב אחיד: שם הכתבה ומקום הפרסום בשורה אחת, הקרדיטים בשנייה —
-                    אותו פונט, גודל וצבע לכל הפרטים. */}
-                <h3 className="mt-4 text-sm leading-relaxed text-ink-soft transition-colors group-hover:text-ink">
-                  {item.title} · {item.outlet}
-                  {item.credit && (
-                    <>
-                      <br />
-                      {item.credit}
-                    </>
-                  )}
-                  <span className="sr-only"> (נפתח בחלון חדש)</span>
-                </h3>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <PublicationsGallery items={publications} />
       </section>
 
       <div className="mt-14 text-center">
