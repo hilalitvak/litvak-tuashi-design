@@ -117,16 +117,18 @@ export default function AboutPage() {
                   sizes="(min-width: 1024px) 490px, (min-width: 640px) 50vw, 100vw"
                   className="h-auto w-full shadow-[0_24px_48px_-24px_rgba(28,27,25,0.45)] transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_32px_56px_-24px_rgba(28,27,25,0.55)]"
                 />
-                <p className="mt-5 text-sm text-brass">
-                  {item.outlet}
-                </p>
-                <h3 className="mt-1.5 font-display text-xl font-light text-ink transition-colors group-hover:text-brass">
-                  {item.title}
+                {/* כיתוב אחיד: שם הכתבה ומקום הפרסום בשורה אחת, הקרדיטים בשנייה —
+                    אותו פונט, גודל וצבע לכל הפרטים. */}
+                <h3 className="mt-4 text-sm leading-relaxed text-ink-soft transition-colors group-hover:text-ink">
+                  {item.title} · {item.outlet}
+                  {item.credit && (
+                    <>
+                      <br />
+                      {item.credit}
+                    </>
+                  )}
                   <span className="sr-only"> (נפתח בחלון חדש)</span>
                 </h3>
-                {item.credit && (
-                  <p className="mt-1 text-xs text-ink-soft">{item.credit}</p>
-                )}
               </a>
             </li>
           ))}
