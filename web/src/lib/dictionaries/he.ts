@@ -34,6 +34,7 @@ export const he = {
     rights: "כל הזכויות שמורות.",
     privacy: "מדיניות פרטיות",
     terms: "תנאי שימוש",
+    whatsapp: "וואטסאפ עם סיגל",
     instagram: "אינסטגרם",
   },
 

@@ -33,6 +33,7 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
+    whatsapp: "WhatsApp Sigal",
     instagram: "Instagram",
   },
 
