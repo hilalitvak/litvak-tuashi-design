@@ -80,41 +80,50 @@ export default function AboutPage() {
 
       <div className="rule-line mt-14" />
 
-      <section id="publications" className="mt-12" aria-labelledby="publications-title">
-        <h2
-          id="publications-title"
-          className="text-center font-display text-2xl font-light text-ink sm:text-3xl"
-        >
-          פרסומים
-        </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-ink-soft">
-          פרויקטים של הסטודיו שפורסמו במגזינים ובאתרי עיצוב. לחיצה על כתבה
-          פותחת אותה בגודל מלא.
-        </p>
+      {/*
+        פרסומים בסגנון עמוד מגזין: תמונות גדולות ביחס המקורי שלהן, בלי מסגרת,
+        בשני טורים מדורגים (CSS columns) — כך כתבה לאורך וכתבה לרוחב יושבות
+        זו לצד זו בלי חיתוך ובלי רווחים ריקים.
+      */}
+      <section id="publications" className="mt-16" aria-labelledby="publications-title">
+        <div className="text-center">
+          <p className="text-xs tracking-[0.3em] text-brass">בתקשורת</p>
+          <h2
+            id="publications-title"
+            className="mt-3 font-display text-3xl font-light text-ink sm:text-4xl"
+          >
+            פרסומים
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
+            פרויקטים של הסטודיו שפורסמו במגזינים ובאתרי עיצוב. לחיצה על כתבה
+            פותחת אותה בגודל מלא.
+          </p>
+        </div>
 
-        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 gap-x-12 sm:columns-2">
           {publications.map((item) => (
-            <li key={item.image}>
+            <li key={item.image} className="mb-14 break-inside-avoid">
               <a
                 href={item.image}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-rule bg-panel sm:aspect-[3/4]">
-                  <Image
-                    src={item.image}
-                    alt={`הכתבה "${item.title}"`}
-                    fill
-                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
-                    className="object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <h3 className="mt-3 font-display text-lg font-light text-ink group-hover:text-brass">
+                <Image
+                  src={item.image}
+                  alt={`הכתבה "${item.title}"`}
+                  width={item.width}
+                  height={item.height}
+                  sizes="(min-width: 1024px) 490px, (min-width: 640px) 50vw, 100vw"
+                  className="h-auto w-full shadow-[0_24px_48px_-24px_rgba(28,27,25,0.45)] transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_32px_56px_-24px_rgba(28,27,25,0.55)]"
+                />
+                <p className="mt-5 text-sm text-brass">
+                  {item.outlet}
+                </p>
+                <h3 className="mt-1.5 font-display text-xl font-light text-ink transition-colors group-hover:text-brass">
                   {item.title}
                   <span className="sr-only"> (נפתח בחלון חדש)</span>
                 </h3>
-                <p className="mt-1 text-sm text-brass">{item.outlet}</p>
                 {item.credit && (
                   <p className="mt-1 text-xs text-ink-soft">{item.credit}</p>
                 )}

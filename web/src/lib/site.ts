@@ -99,6 +99,7 @@ export const values = [
 /**
  * כתבות שפורסמו על פרויקטים של הסטודיו — מתיקיית "פרסומים" של סיגל ב-Drive.
  * הקרדיטים הועתקו מהכתבות עצמן; credit ריק = לא כתוב בבירור בסריקה.
+ * width/height = מידות הקובץ, כדי להציג כל כתבה ביחס המקורי שלה בלי חיתוך.
  */
 export const publications = [
   {
@@ -106,30 +107,40 @@ export const publications = [
     outlet: "מגזין בניין ודיור",
     credit: "כתיבה: טלי בן אבי · צילום: זאב בייץ",
     image: "/publications/double-profit-industrial.jpg",
+    width: 1457,
+    height: 2400,
   },
   {
     title: "המעבר לעיר",
     outlet: "מגזין עיצוב",
     credit: "צילום: ארז חיים",
     image: "/publications/mini-penthouse-center.jpg",
+    width: 1369,
+    height: 985,
   },
   {
     title: "סטנדרט אחר לגמרי",
     outlet: "כתבה מאת דבורה קורן-ויצמן",
     credit: "",
     image: "/publications/different-standard.jpg",
+    width: 749,
+    height: 1074,
   },
   {
     title: "לעצב את הבית בגישת המיינדפולנס",
     outlet: "אתר בניין ודיור",
     credit: "צילום: נדב פקט",
     image: "/publications/mindfulness-home.jpg",
+    width: 964,
+    height: 652,
   },
   {
     title: "איך להגיע למראה נקי ומוקפד?",
     outlet: "אתר בניין ודיור",
     credit: "",
     image: "/publications/clean-look.jpg",
+    width: 596,
+    height: 408,
   },
 ];
 
