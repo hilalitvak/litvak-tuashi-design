@@ -182,6 +182,9 @@ export const banners = {
   about: "becd911ef_about_banner.jpg",
   process: "/banners/process.jpg",
   contact: "/banners/contact.jpg",
+  /** צילום הפתיח של עמוד צור קשר — מפרויקט הווילה. הבאנר של סיגל (contact)
+   *  נשאר כרקע של אזור פרטי הקשר. */
+  contactHero: "/portfolio/villa-tel-aviv/04.jpg",
 };
 
 /** הלוגו של הסטודיו. קובץ מקומי ב-public — הרקע הלבן הוסר
