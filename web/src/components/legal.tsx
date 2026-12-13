@@ -8,7 +8,7 @@ export function LegalPage({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8">
+    <div className="mx-auto max-w-3xl px-5 pb-24 pt-24 sm:px-8">
       <h1 className="font-display text-4xl font-light text-ink">{title}</h1>
       <p className="mt-3 text-sm text-ink-soft">עודכן לאחרונה: {updated}</p>
       <div className="mt-12 space-y-10">{children}</div>

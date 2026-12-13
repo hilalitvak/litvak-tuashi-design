@@ -26,8 +26,6 @@ export default async function HomePage() {
         image={banners.home}
         alt="בית מודרני בגוון אבן בהירה עם חזית זכוכית ווילונות שקופים, ושביל אבן בין צמחייה אל הכניסה"
         title="הופכים חללים לחוויות יוצאות דופן"
-        subtitle="Transforming spaces into extraordinary experiences"
-        subtitleLang="en"
         full
         priority
       >
@@ -56,7 +54,7 @@ export default async function HomePage() {
       {/* טעימה מתיק העבודות — הפרויקטים הראשונים לפי הסדר; השאר בעמוד /projects. */}
       <section
         id="projects"
-        className="scroll-mt-24 border-y border-rule bg-panel"
+        className="scroll-mt-16 border-y border-rule bg-panel"
       >
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading
@@ -78,7 +76,7 @@ export default async function HomePage() {
       </section>
 
       {/* המעצבים — טיזר בלבד; הביוגרפיות המלאות בעמוד אודות. */}
-      <section id="designers" className="scroll-mt-24">
+      <section id="designers" className="scroll-mt-16">
         <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading eyebrow="מי אנחנו" title="הכירו את המעצבים" />
 

@@ -53,25 +53,24 @@ export default async function ProjectsPage() {
       </Section>
 
       {renders.length > 0 && (
-        // חלק נפרד ומסומן בבירור: הדמיות אינן פרויקטים שבוצעו, וגולש לא צריך
-        // לנחש את זה.
+        // חלק נפרד: פרויקטים שעדיין בתכנון. הטקסט לא משתמש במילה "הדמיה"
+        // (בקשת הסטודיו), אבל כן אומר שהתמונות מציגות תכנון ולא ביצוע.
         <section
-          id="renders"
-          aria-labelledby="renders-title"
+          id="in-progress"
+          aria-labelledby="in-progress-title"
           className="border-t border-rule bg-panel"
         >
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
             <div className="max-w-3xl">
               <h2
-                id="renders-title"
+                id="in-progress-title"
                 className="font-display text-4xl font-light text-ink sm:text-5xl"
               >
-                הדמיות
+                פרויקטים בתהליך
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-                הדמיות ממוחשבות של קונספטים עיצוביים מהסטודיו. אלה אינן תמונות
-                של פרויקטים שבוצעו, אלא המחשה של כיווני עיצוב, חומרים ופתרונות
-                שאנחנו מציעים.
+                פרויקטים שנמצאים כעת בשלבי תכנון ועיצוב בסטודיו. התמונות מציגות
+                את התכנון, לפני הביצוע.
               </p>
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -80,7 +79,7 @@ export default async function ProjectsPage() {
                   key={project.slug}
                   project={project}
                   excerpt={firstParagraph(project.description)}
-                  badge="הדמיה"
+                  badge="בתהליך"
                 />
               ))}
             </div>
