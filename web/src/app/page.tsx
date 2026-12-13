@@ -4,7 +4,7 @@ import { PageBanner } from "@/components/page-banner";
 import { ScrollToHash } from "@/components/scroll-to-hash";
 import { ButtonLink, ProjectCard, SectionHeading } from "@/components/ui";
 import { getPortfolioProjects, isRender } from "@/lib/portfolio";
-import { TAGLINE, banners, founders } from "@/lib/site";
+import { banners, founders } from "@/lib/site";
 
 // הפרויקטים נערכים ב-Supabase Dashboard, בלי פעולה באתר שתרענן את העמוד.
 // לכן העמוד נבנה מחדש לכל היותר פעם בשעה, בבקשה הראשונה אחרי שהשעה עברה.
@@ -41,15 +41,6 @@ export default async function HomePage() {
           </ButtonLink>
         </div>
       </PageBanner>
-
-      {/* פתיח קצר. הצילום בראש נמוך מספיק כדי שתחילת הפתיח כבר תיראה במסך הראשון. */}
-      <section className="mx-auto max-w-3xl px-5 py-8 text-center sm:px-8 sm:py-10">
-        <p className="text-xs tracking-[0.3em] text-brass">{TAGLINE}</p>
-        <h2 className="mt-5 font-display text-2xl font-light leading-relaxed text-ink sm:text-3xl">
-          ליטבק - טואשי סטודיו לעיצוב פנים שמשלב תכנון הנדסי מוקפד עם חשיבה
-          יצירתית והתאמה אישית
-        </h2>
-      </section>
 
       {/* טעימה מתיק העבודות — הפרויקטים הראשונים לפי הסדר; השאר בעמוד /projects. */}
       <section
