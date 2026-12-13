@@ -12,7 +12,7 @@
  */
 export const STUDIO_NAME = "ליטבק-טואשי";
 export const STUDIO_NAME_FULL = "ליטבק-טואשי עיצוב פנים";
-export const STUDIO_NAME_EN = "Litvak-Tuashi Design";
+export const STUDIO_NAME_EN = "Litvak-Tuashi Interior Design";
 
 export const contact = {
   // כתובת, טלפון ואימיילים — פרטים אמיתיים שהילה מסרה ב-2026-08-30.
