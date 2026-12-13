@@ -97,6 +97,43 @@ export const values = [
 ];
 
 /**
+ * כתבות שפורסמו על פרויקטים של הסטודיו — מתיקיית "פרסומים" של סיגל ב-Drive.
+ * הקרדיטים הועתקו מהכתבות עצמן; credit ריק = לא כתוב בבירור בסריקה.
+ */
+export const publications = [
+  {
+    title: "רווח כפול בסגנון תעשייתי מודרני",
+    outlet: "מגזין בניין ודיור",
+    credit: "כתיבה: טלי בן אבי · צילום: זאב בייץ",
+    image: "/publications/double-profit-industrial.jpg",
+  },
+  {
+    title: "המעבר לעיר",
+    outlet: "מגזין עיצוב",
+    credit: "צילום: ארז חיים",
+    image: "/publications/mini-penthouse-center.jpg",
+  },
+  {
+    title: "סטנדרט אחר לגמרי",
+    outlet: "כתבה מאת דבורה קורן-ויצמן",
+    credit: "",
+    image: "/publications/different-standard.jpg",
+  },
+  {
+    title: "לעצב את הבית בגישת המיינדפולנס",
+    outlet: "אתר בניין ודיור",
+    credit: "צילום: נדב פקט",
+    image: "/publications/mindfulness-home.jpg",
+  },
+  {
+    title: "איך להגיע למראה נקי ומוקפד?",
+    outlet: "אתר בניין ודיור",
+    credit: "",
+    image: "/publications/clean-look.jpg",
+  },
+];
+
+/**
  * ששת השלבים מהמסמך של סיגל, בניסוח שלה.
  * מחליף את הנוסח הגנרי שהגיע מ-Base44.
  */
