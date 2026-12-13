@@ -25,7 +25,7 @@ export function PageBanner({
   return (
     <section
       className={`relative flex items-center justify-center overflow-hidden ${
-        full ? "min-h-[88vh]" : "min-h-[42vh] pt-24"
+        full ? "min-h-[68vh]" : "min-h-[36vh] pt-16"
       }`}
     >
       <Image
@@ -38,7 +38,7 @@ export function PageBanner({
       />
       <div className="banner-veil absolute inset-0" />
 
-      <div className="relative mx-auto max-w-4xl px-5 py-16 text-center sm:px-8">
+      <div className="relative mx-auto max-w-4xl px-5 py-12 text-center sm:px-8">
         <h1
           className={`font-display font-light leading-tight text-canvas ${
             full ? "text-3xl sm:text-4xl lg:text-5xl" : "text-3xl sm:text-4xl"

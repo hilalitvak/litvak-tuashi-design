@@ -60,7 +60,7 @@ export default async function ProjectsPage() {
           aria-labelledby="in-progress-title"
           className="border-t border-rule bg-panel"
         >
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-14">
             <div className="max-w-3xl">
               <h2
                 id="in-progress-title"
@@ -88,7 +88,7 @@ export default async function ProjectsPage() {
       )}
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             מוכנים ליצור את הסיפור שלכם?
           </h2>

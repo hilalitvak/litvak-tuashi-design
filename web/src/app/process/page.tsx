@@ -56,7 +56,7 @@ export default function ProcessPage() {
       </Section>
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             מוכנים להתחיל את המסע שלכם?
           </h2>

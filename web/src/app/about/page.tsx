@@ -29,7 +29,7 @@ export default function AboutPage() {
         subtitle={TAGLINE}
         priority
       />
-      <div className="mx-auto max-w-5xl px-5 pb-16 pt-14 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 pb-16 pt-10 sm:px-8">
         <header className="text-center">
           <p className="mx-auto max-w-2xl leading-relaxed text-ink-soft">
             {STUDIO_NAME_FULL} הוקם ב-2012 על ידי סיגל ליטבק ובן טואשי. שני

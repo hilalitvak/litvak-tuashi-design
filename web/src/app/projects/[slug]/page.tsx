@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <>
-      <section className="relative flex min-h-[62vh] items-end overflow-hidden pt-20">
+      <section className="relative flex min-h-[50vh] items-end overflow-hidden pt-16">
         <Image
           src={img(project.banner_image)}
           alt={project.title}
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       {render && (
-        <div className="mx-auto max-w-3xl px-5 pt-16 sm:px-8">
+        <div className="mx-auto max-w-3xl px-5 pt-10 sm:px-8">
           <p className="border-s-2 border-brass bg-panel px-5 py-4 text-base leading-relaxed text-ink">
             הפרויקט נמצא בשלבי תכנון ועיצוב. התמונות מציגות את התכנון, לפני
             הביצוע.
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {project.description && (
-        <section className="mx-auto max-w-3xl space-y-5 px-5 py-16 sm:px-8">
+        <section className="mx-auto max-w-3xl space-y-5 px-5 py-10 sm:px-8">
           {/* שורה ריקה בתיאור (ב-Supabase) מפרידה בין פסקאות. */}
           {project.description
             .split(/\n\s*\n/)
@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             אהבתם את מה שראיתם?
           </h2>

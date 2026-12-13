@@ -42,8 +42,8 @@ export default async function HomePage() {
         </div>
       </PageBanner>
 
-      {/* פתיח קצר — נותן לעין רגע לנחות אחרי הצילום המלא. */}
-      <section className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-24">
+      {/* פתיח קצר. הצילום בראש נמוך מספיק כדי שתחילת הפתיח כבר תיראה במסך הראשון. */}
+      <section className="mx-auto max-w-3xl px-5 py-12 text-center sm:px-8 sm:py-14">
         <p className="text-xs tracking-[0.3em] text-brass">{TAGLINE}</p>
         <h2 className="mt-5 font-display text-2xl font-light leading-relaxed text-ink sm:text-3xl">
           ליטבק - טואשי סטודיו לעיצוב פנים שמשלב תכנון הנדסי מוקפד עם חשיבה
@@ -56,7 +56,7 @@ export default async function HomePage() {
         id="projects"
         className="scroll-mt-16 border-y border-rule bg-panel"
       >
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
           <SectionHeading
             eyebrow="תיק העבודות"
             title="הפרויקטים שלנו"
@@ -77,7 +77,7 @@ export default async function HomePage() {
 
       {/* המעצבים — טיזר בלבד; הביוגרפיות המלאות בעמוד אודות. */}
       <section id="designers" className="scroll-mt-16">
-        <div className="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-16">
           <SectionHeading eyebrow="מי אנחנו" title="הכירו את המעצבים" />
 
           <div className="mt-14 grid gap-10 sm:grid-cols-2">
@@ -111,7 +111,7 @@ export default async function HomePage() {
       </section>
 
       <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 text-center sm:px-8">
           <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
             מוכנים ליצור את הסיפור שלכם?
           </h2>
