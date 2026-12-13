@@ -24,7 +24,7 @@ export function SiteHeader() {
   // רק חלק מהעמודים נפתחים בצילום מלא־רוחב. שם הכותרת שקופה מעל הצילום;
   // בשאר, ואחרי גלילה, היא פס כהה — הפס הבהיר נבלע ברקע ונראה כבד מדי.
   // בשני המצבים הלוגו והניווט בהירים.
-  const heroPages = ["/", "/projects", "/process", "/contact"];
+  const heroPages = ["/", "/about", "/projects", "/process", "/contact"];
   const hasHero =
     heroPages.includes(pathname) || pathname.startsWith("/projects/");
   const onImage = hasHero && !scrolled && !open;

@@ -179,7 +179,9 @@ export const processSteps = [
 export const banners = {
   home: "/hero-house.jpg",
   projects: "/banners/projects.jpg",
-  about: "becd911ef_about_banner.jpg",
+  /** צילום אדריכלי מפרויקט הווילה. הבאנר הישן מ-Base44 היה הדמיה גנרית,
+   *  לא עבודה של הסטודיו. */
+  about: "/portfolio/villa-tel-aviv/04.jpg",
   process: "/banners/process.jpg",
   contact: "/banners/contact.jpg",
 };
