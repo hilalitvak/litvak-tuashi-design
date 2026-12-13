@@ -40,6 +40,11 @@ export const contact = {
     { owner: "sigal", address: "sigal.litvak@gmail.com" },
     { owner: "ben", address: "bentuashi@gmail.com" },
   ],
+  // אינסטגרם — שמות המשתמשים שהילה מסרה. מוצגים בפוטר ובעמוד צור קשר.
+  instagram: [
+    { owner: "sigal", handle: "sigal_litvak" },
+    { owner: "ben", handle: "tuashi_ben" },
+  ],
 };
 
 /** תמונות המעצבים, באותו סדר כמו founders במילון. חתוכות מראש לריבוע. */
