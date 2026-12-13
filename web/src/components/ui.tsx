@@ -85,10 +85,16 @@ export function ButtonLink({
 
 export function ProjectCard({
   project,
+  href,
+  cta,
   excerpt,
   badge,
 }: {
   project: PortfolioProject;
+  /** הקישור לעמוד הפרויקט, כבר בשפה הנכונה. */
+  href: string;
+  /** הכיתוב שמופיע במעבר עכבר, למשל "צפה בפרויקט ←". */
+  cta: string;
   /** טקסט קצר מתחת לתמונה. בלי — הכרטיס הוא תמונה בלבד, כמו בעמוד הבית. */
   excerpt?: string | null;
   /** תווית בפינת התמונה, למשל "בתהליך". */
@@ -96,7 +102,7 @@ export function ProjectCard({
 }) {
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={href}
       className="group relative block overflow-hidden rounded-sm bg-panel"
     >
       <div className="relative aspect-4/3 overflow-hidden">
@@ -124,7 +130,7 @@ export function ProjectCard({
             <p className="mt-1 text-sm text-canvas/75">{project.location}</p>
           )}
           <span className="mt-3 inline-block text-xs tracking-widest text-canvas opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            {badge ? "לצפייה ←" : "צפה בפרויקט ←"}
+            {cta}
           </span>
         </div>
       </div>

@@ -1,105 +1,11 @@
-import type { Metadata } from "next";
-import { PageBanner } from "@/components/page-banner";
-import { ButtonLink, ProjectCard, Section } from "@/components/ui";
-import {
-  firstParagraph,
-  getPortfolioProjects,
-  isRender,
-} from "@/lib/portfolio";
-import { banners } from "@/lib/site";
+import { ProjectsView, projectsMetadata } from "@/views/projects";
 
-export const metadata: Metadata = {
-  title: "פרויקטים",
-  description:
-    "תיק העבודות של ליטבק-טואשי עיצוב פנים — חללים מעוצבים בקפידה ברחבי הארץ.",
-};
+export const metadata = projectsMetadata("he");
 
-// כמו בעמוד הבית: עריכה ב-Supabase Dashboard מופיעה כאן תוך שעה לכל היותר.
+// הפרויקטים נערכים ב-Supabase Dashboard, בלי פעולה באתר שתרענן את העמוד.
+// לכן העמוד נבנה מחדש לכל היותר פעם בשעה, בבקשה הראשונה אחרי שהשעה עברה.
 export const revalidate = 3600;
 
-export default async function ProjectsPage() {
-  const all = await getPortfolioProjects();
-  const projects = all.filter((p) => !isRender(p));
-  const renders = all.filter(isRender);
-
-  return (
-    <>
-      <PageBanner
-        image={banners.projects}
-        title="הפרויקטים שלנו"
-        subtitle="גלו את תיק העבודות שלנו עם חללים מעוצבים בקפידה"
-        priority
-      />
-
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="font-display text-4xl font-light text-ink sm:text-5xl">
-            פרויקטים
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-            פרויקטים שתכננו וביצענו עבור לקוחותינו. התמונות הן צילומים של החללים
-            כפי שנבנו.
-          </p>
-        </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              excerpt={firstParagraph(project.description)}
-            />
-          ))}
-        </div>
-      </Section>
-
-      {renders.length > 0 && (
-        // חלק נפרד: פרויקטים שעדיין בתכנון. הטקסט לא משתמש במילה "הדמיה"
-        // (בקשת הסטודיו), אבל כן אומר שהתמונות מציגות תכנון ולא ביצוע.
-        <section
-          id="in-progress"
-          aria-labelledby="in-progress-title"
-          className="border-t border-rule bg-panel"
-        >
-          <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
-            <div className="max-w-3xl">
-              <h2
-                id="in-progress-title"
-                className="font-display text-4xl font-light text-ink sm:text-5xl"
-              >
-                פרויקטים בתהליך
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-                פרויקטים שנמצאים כעת בשלבי תכנון ועיצוב בסטודיו. התמונות מציגות
-                את התכנון, לפני הביצוע.
-              </p>
-            </div>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {renders.map((project) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  excerpt={firstParagraph(project.description)}
-                  badge="בתהליך"
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="border-t border-rule bg-panel">
-        <div className="mx-auto max-w-7xl px-5 py-10 text-center sm:px-8">
-          <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-            מוכנים ליצור את הסיפור שלכם?
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-soft">
-            בואו נעבוד יחד כדי להפוך את החלל שלכם למשהו יוצא דופן
-          </p>
-          <div className="mt-6">
-            <ButtonLink href="/contact">התחילו את הפרויקט שלכם</ButtonLink>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+export default function Page() {
+  return <ProjectsView locale="he" />;
 }

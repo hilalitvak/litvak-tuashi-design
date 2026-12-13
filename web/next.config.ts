@@ -25,6 +25,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // לאתר שני layout שורש (עברית ואנגלית). בלי זה אין עמוד 404 לכתובת שלא
+  // שייכת לאף אחד מהם. ראו app/global-not-found.tsx.
+  experimental: {
+    globalNotFound: true,
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
