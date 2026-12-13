@@ -26,19 +26,28 @@ export function SectionHeading({
   eyebrow,
   title,
   body,
+  small = false,
 }: {
   eyebrow?: string;
   title: string;
   body?: string;
+  /** כותרת אחת קטנה בצבע פליז, בלי שורת eyebrow נפרדת מעליה. */
+  small?: boolean;
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
       {eyebrow && (
         <p className="text-xs tracking-[0.25em] text-brass">{eyebrow}</p>
       )}
-      <h2 className="mt-3 font-display text-3xl font-light text-ink sm:text-4xl">
-        {title}
-      </h2>
+      {small ? (
+        <h2 className="text-sm tracking-[0.25em] text-brass sm:text-base">
+          {title}
+        </h2>
+      ) : (
+        <h2 className="mt-3 font-display text-3xl font-light text-ink sm:text-4xl">
+          {title}
+        </h2>
+      )}
       {body && (
         <p className="mt-5 text-base leading-relaxed text-ink-soft">{body}</p>
       )}

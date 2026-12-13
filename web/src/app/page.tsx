@@ -25,7 +25,7 @@ export default async function HomePage() {
       <PageBanner
         image={banners.home}
         alt="בית מודרני בגוון אבן בהירה עם חזית זכוכית ווילונות שקופים, ושביל אבן בין צמחייה אל הכניסה"
-        eyebrow="ליטבק-טואשי | עיצוב פנים"
+        caption="ליטבק-טואשי | עיצוב פנים"
         title="הופכים חללים לחוויות יוצאות דופן"
         full
         priority
@@ -50,7 +50,7 @@ export default async function HomePage() {
       >
         <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
           <SectionHeading
-            eyebrow="תיק העבודות"
+            small
             title="הפרויקטים שלנו"
             body="חללים מעוצבים בקפידה ברחבי הארץ. לחצו על פרויקט לצפייה בגלריה המלאה."
           />
@@ -70,7 +70,7 @@ export default async function HomePage() {
       {/* המעצבים — טיזר בלבד; הביוגרפיות המלאות בעמוד אודות. */}
       <section id="designers" className="scroll-mt-16">
         <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-12">
-          <SectionHeading eyebrow="מי אנחנו" title="הכירו את המעצבים" />
+          <SectionHeading small title="הכירו את המעצבים" />
 
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {founders.map((person) => (
