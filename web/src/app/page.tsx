@@ -25,6 +25,7 @@ export default async function HomePage() {
       <PageBanner
         image={banners.home}
         alt="בית מודרני בגוון אבן בהירה עם חזית זכוכית ווילונות שקופים, ושביל אבן בין צמחייה אל הכניסה"
+        eyebrow="ליטבק-טואשי | עיצוב פנים"
         title="הופכים חללים לחוויות יוצאות דופן"
         full
         priority
